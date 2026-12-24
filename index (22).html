@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>덕계중학교 바이브코딩 연수 2탄</title>
+<meta name="claude:search" content="교사 대상 바이브코딩 2탄 연수용 웹앱. 심화 6~8장은 날씨·급식·학습 기록이 있는 학습 앱, 서·논술형 시험 앱, 채점 기준 기반 AI 피드백과 한글 문서 정리를 다룬다. 도전 골든벨 형식의 발표자 화면 퀴즈, 교과 성취기준을 NCIC에서 찾아 붙여 넣는 칸, 교사가 학생 화면을 조정하는 발표자 모드, 게임형 웹앱(횡스크롤 점프·레이싱·방탈출), 업체 수준 디자인 다듬기, GitHub 저장과 Vercel 배포를 챕터별로 따라 하며, 프롬프트 생성기와 복사 버튼, 미니 체험 데모, 고급 프롬프트 기법 5가지 부록이 들어 있다. 파란색과 노란 형광펜 색의 워크북 스타일.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#141821,#eceff6);--mut:light-dark(#566070,#a3abbd);--blue:light-dark(#2448d8,#7d96ff);--deep:light-dark(#1a2f8f,#1a2350);--soft:light-dark(#eef2ff,#181f38);--line:light-dark(#d9def0,#2a3354);--yel:#ffd43b;--card:light-dark(#ffffff,#151a28);--ok:light-dark(#0f8a5f,#4fd1a0);--no:light-dark(#d23b3b,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+html.big body{font-size:19px}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+mark{background:linear-gradient(transparent 55%,var(--yel) 55%);color:inherit;padding:0 2px}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+#top .w{display:flex;gap:12px;align-items:center;min-height:56px}
+#top b{white-space:nowrap;font-size:15px}
+#nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+#nav a{flex:none;color:#dfe5ff;text-decoration:none;font-size:14px;padding:8px 11px;border-radius:8px}
+#nav a:hover,#nav a.on{background:rgba(255,255,255,.14);color:#fff}
+#prog{flex:none;display:flex;align-items:center;gap:8px;font-size:13px}
+#prog i{display:block;width:70px;height:8px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+#prog i s{display:block;height:100%;background:var(--yel);width:0}
+#bigbtn{flex:none;background:var(--yel);color:#141821;border:0;border-radius:8px;padding:7px 11px;font-size:14px;font-weight:700;min-height:36px}
+@media(max-width:700px){#top b,#prog span{display:none}}
+</style>
+<header id="top"><div class="w">
+<b>바이브코딩 2탄</b>
+<nav id="nav">
+<a href="#ready">준비</a><a href="#std">성취기준</a><a href="#builder">프롬프트 생성기</a><a href="#quiz">1장 골든벨</a><a href="#present">2장 교사·학생 화면</a><a href="#game">3장 게임형</a><a href="#design">4장 디자인</a><a href="#deploy">5장 저장·배포</a><a href="#study">6장 학습 앱</a><a href="#exam">7장 시험 앱</a><a href="#feedback">8장 AI 피드백</a><a href="#tips">부록 고급 프롬프트</a><a href="#finish">패들렛 공유</a>
+</nav>
+<div id="prog"><span id="progt">0/6 완료</span><i><s id="progb"></s></i></div>
+<button id="bigbtn" type="button" aria-pressed="false">크게 보기</button>
+</div></header>
+
+<style>
+#hero{background:var(--blue);color:#fff;padding:clamp(36px,6vw,72px) 0 0;overflow:hidden}
+:root{--blue2:light-dark(#2448d8,#2a3f9e)}
+#hero{background:var(--blue2)}
+#hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end}
+#hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.08}
+#hero p{font-size:18px;color:#e4e9ff;max-width:34em}
+.tag{display:inline-block;background:var(--yel);color:#141821;font-weight:800;border-radius:6px;padding:3px 10px;font-size:14px;margin-bottom:14px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:26px 0 clamp(28px,5vw,56px)}
+.flow div{background:rgba(255,255,255,.12);border-radius:8px;padding:9px 10px;font-size:13.5px;line-height:1.35}
+.flow b{display:block;font-size:15px;color:var(--yel)}
+@media(max-width:860px){#hero .w{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 브라우저 목업 */
+.br{background:#fff;color:#141821;border-radius:14px 14px 0 0;box-shadow:0 -10px 50px rgba(0,0,0,.25);overflow:hidden}
+.br .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#eef1f8;font-size:12.5px;color:#5b6478}
+.br .bar i{width:11px;height:11px;border-radius:50%;background:#ff6058;display:inline-block}.br .bar i+i{background:#ffbd2e}.br .bar i+i+i{background:#28c840}
+.br .bar span{margin-left:8px;background:#fff;border-radius:6px;padding:3px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.app{padding:clamp(18px,3vw,30px);background:linear-gradient(160deg,#f5f7ff,#fff 60%)}
+.app .hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#5b6478;font-weight:600}
+.app .pill{background:#141821;color:#fff;border-radius:99px;padding:3px 11px}
+.app .pb{height:8px;background:#e3e8f7;border-radius:9px;margin:12px 0 18px;overflow:hidden}.app .pb s{display:block;height:100%;background:#2448d8;transition:width .3s}
+.app .sub{font-size:13px;font-weight:700;color:#2448d8}
+.app h3{font-size:clamp(19px,2.3vw,24px);margin:4px 0 16px;color:#141821}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{text-align:left;background:#fff;border:2px solid #e1e6f4;border-radius:12px;padding:12px 14px;min-height:52px;color:#141821;font-weight:600;transition:transform .15s,border-color .15s}
+.opts button:hover{border-color:#2448d8;transform:translateY(-2px)}
+.opts button.ok{border-color:#0f8a5f;background:#e6f7ef}.opts button.no{border-color:#d23b3b;background:#fdeaea}
+.gb{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 0%,#2f4a8a 0%,#14213D 60%,#0b1328 100%);color:#fff;padding:clamp(18px,3vw,28px);min-height:400px;display:flex;flex-direction:column;gap:14px;transition:background .6s}
+.gb.gold{background:radial-gradient(ellipse 70% 80% at 50% 0%,#9a7414 0%,#3a2a00 60%,#1d1400 100%)}
+.gb::before,.gb::after{content:"";position:absolute;top:-60px;width:150px;height:560px;background:linear-gradient(rgba(255,226,140,.32),transparent 80%);filter:blur(8px);pointer-events:none;animation:glow 3s ease-in-out infinite alternate}
+.gb::before{left:6%;transform:rotate(20deg)}.gb::after{right:6%;transform:rotate(-20deg);animation-delay:-1.5s}
+@keyframes glow{from{opacity:.3}to{opacity:.85}}
+.gb>*{position:relative}
+.gbh{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700}
+.stg{background:#2448d8;border-radius:99px;padding:4px 12px}.stg.l2{background:#e8590c}.stg.l3{background:linear-gradient(90deg,#ffc83d,#ffe9a3);color:#3a2a00}
+#gsurv{font-variant-numeric:tabular-nums;color:#ffc83d}
+.gbm{display:flex;align-items:center;justify-content:center;gap:26px}
+.bell{width:76px;height:76px;filter:drop-shadow(0 0 18px rgba(255,200,61,.65));transform-origin:50% 8%}
+.bell.ring{animation:ring .5s ease-in-out 6}
+@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(20deg)}75%{transform:rotate(-20deg)}}
+.tmr{position:relative;width:74px;height:74px}.tmr svg{transform:rotate(-90deg)}
+.tmr b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-variant-numeric:tabular-nums}
+.tmr circle{fill:none;stroke-width:7}.tmr .tr{stroke:rgba(255,255,255,.15)}.tmr .tf{stroke:#ffc83d;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.tmr.hot .tf{stroke:#ff5d5d}.tmr.hot b{color:#ff8a8a;animation:glow .5s infinite alternate}
+.gq{text-align:center;font-size:clamp(19px,2.4vw,25px);font-weight:800;line-height:1.38;min-height:3.2em;display:grid;place-items:center}
+.gq small{display:block;font-size:13.5px;color:#ffc83d;font-weight:700;margin-bottom:6px}
+#gf{display:flex;gap:8px}#gf[hidden]{display:none}
+#ga{flex:1;background:#fbfbf5;color:#141821;border:3px solid #d9d3b8;border-radius:10px;padding:10px 14px;font-weight:800;font-size:18px;min-height:48px}
+#gf button,.gbtn{background:linear-gradient(180deg,#ffd768,#f0a800);color:#3a2a00;border:0;border-radius:10px;padding:0 18px;font-weight:800;min-height:48px;box-shadow:0 4px 18px rgba(255,200,61,.35)}
+.gfb{text-align:center;min-height:48px;font-size:14.5px;color:#dfe6ff;display:grid;gap:10px;justify-items:center}
+.gdots{display:flex;gap:6px;justify-content:center}.gdots i{width:30px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}.gdots i.on{background:#ffc83d}
+.cf{position:absolute;top:-12px;width:8px;height:13px;animation:fall 2.6s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(480px) rotate(600deg);opacity:0}}
+.shake{animation:shk .28s 2}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.small{font-size:13px;color:var(--mut)}
+#hero .small{color:#c9d2ff;margin:8px 0 0}
+</style>
+<section id="hero"><div class="w">
+<div>
+<span class="tag">덕계중학교 교사 연수 · 2탄 실전편</span>
+<h1>내 교과 웹앱,<br>직접 만들고 배포까지</h1>
+<p>1탄에서 바이브코딩의 뜻, GitHub 저장, Vercel 배포 원리를 익혔습니다. 2탄에서는 <b>내 수업에 바로 쓸 웹앱</b>을 한 개 완성해 학생에게 줄 주소까지 만들어 갑니다.</p>
+<div class="flow">
+<div><b>1장</b>도전 골든벨</div>
+<div><b>2장</b>교사·학생 화면 분리</div>
+<div><b>3장</b>게임형 웹앱</div>
+<div><b>4장</b>업체급 디자인</div>
+<div><b>5장</b>저장·배포</div>
+<div><b>6장</b>학습 앱·학교 정보</div>
+<div><b>7장</b>서·논술형 시험 앱</div>
+<div><b>8장</b>AI 피드백·문서</div>
+</div>
+</div>
+<div>
+<div class="br" aria-label="완성 예시 퀴즈 웹앱">
+<div class="bar"><i></i><i></i><i></i><span>our-class-goldenbell.vercel.app/presenter</span></div>
+<div class="gb" id="gb">
+<div class="gbh"><span class="stg" id="gstage">우리반 골든벨</span><span id="gsurv">생존 30명</span></div>
+<div class="gbm">
+<svg class="bell" id="gbell" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#c98a00"/></linearGradient></defs><circle cx="32" cy="7" r="4" fill="#ffc83d"/><path d="M32 10c-11 0-17 9-17 20v10l-6 8h46l-6-8V30c0-11-6-20-17-20z" fill="url(#gg)"/><circle cx="32" cy="54" r="5" fill="#c98a00"/></svg>
+<div class="tmr" id="gtmr"><svg viewBox="0 0 74 74" width="74" height="74"><circle class="tr" cx="37" cy="37" r="31"/><circle class="tf" id="gring" cx="37" cy="37" r="31" stroke-dasharray="194.8" stroke-dashoffset="0"/></svg><b id="gt">--</b></div>
+</div>
+<div class="gq" id="gq"><div><small>체험 · 3문제, 갈수록 어려워집니다</small>오늘 이런 골든벨 웹앱을 만듭니다</div></div>
+<form id="gf" hidden><input id="ga" type="text" placeholder="화이트보드에 답 쓰기" autocomplete="off" aria-label="답 입력"><button type="submit">보드 들기</button></form>
+<div class="gfb" id="gfb"><button type="button" class="gbtn" data-act="start">도전 시작</button></div>
+<div class="gdots"><i></i><i></i><i></i></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<style>
+section.s{padding:clamp(48px,7vw,88px) 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.lead{font-size:18px;color:var(--mut);max-width:46em;margin:0 0 28px}
+.chap{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--blue);font-size:15px;margin-bottom:10px}
+.chap::before{content:"";width:22px;height:4px;background:var(--yel);border-radius:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,26px)}
+.box h3{margin-bottom:.4em}
+.box p{margin:.3em 0 .8em}
+ol.step{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.step>li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+ol.step>li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+ol.step>li::after{content:"";position:absolute;left:16px;top:36px;bottom:4px;width:2px;background:var(--line)}
+ol.step>li:last-child::after{display:none}
+ol.step b{display:block;font-size:17px}
+.pw{position:relative;margin:12px 0}
+.pw .lab{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--deep);color:#fff;border-radius:12px 12px 0 0;padding:8px 8px 8px 14px;font-size:13.5px;font-weight:700}
+.cp{background:var(--yel);color:#141821;border:0;border-radius:8px;padding:6px 12px;font-weight:800;font-size:14px;min-height:36px}
+pre.p{margin:0;background:light-dark(#f6f8fd,#0b0e17);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:14px 16px;font:14.5px/1.7 Pretendard,system-ui,sans-serif;white-space:pre-wrap;color:var(--ink)}
+html.big pre.p{font-size:17px}
+.note{border-left:4px solid var(--yel);background:light-dark(#fffbe6,#2a2610);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn{border-left-color:var(--no);background:light-dark(#fdeeee,#2a1416)}
+.done{display:flex;align-items:center;gap:10px;margin-top:28px;background:var(--card);border:2px dashed var(--blue);border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;width:fit-content;max-width:100%}
+.done input{width:22px;height:22px;accent-color:var(--blue)}
+ul.ck{list-style:none;padding:0;margin:0}
+ul.ck li{padding:6px 0 6px 28px;position:relative}
+ul.ck li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:800}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 15px;font-weight:700;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+
+<!-- 준비 -->
+<section class="s" id="ready"><div class="w">
+<div class="chap">시작 전 10분</div>
+<h2>1탄 복습하고, 오늘 만들 앱 하나 정하기</h2>
+<p class="lead">오늘의 목표는 <mark>내 교과 웹앱 1개 + 학생에게 줄 배포 주소 1개</mark>입니다. 시작 전에 계정과 소재를 준비합니다.</p>
+<div class="g3">
+<div class="box"><h3>바이브코딩</h3><p>코드를 직접 짜지 않고, 원하는 결과를 말로 설명해 AI가 코드를 만들게 하는 방식. 교사는 <b>기획자이자 검수자</b>입니다.</p></div>
+<div class="box"><h3>GitHub = 저장소</h3><p>AI가 만든 <code>index.html</code>을 올려 두는 온라인 폴더. 수정할 때마다 기록(커밋)이 남아 언제든 되돌릴 수 있습니다.</p></div>
+<div class="box"><h3>Vercel = 배포</h3><p>GitHub 저장소를 연결하면 누구나 접속하는 <code>○○.vercel.app</code> 주소를 만들어 줍니다. GitHub를 고치면 자동으로 다시 배포됩니다.</p></div>
+</div>
+<div class="g2" style="margin-top:20px">
+<div class="box"><h3>준비물 체크</h3>
+<ul class="ck">
+<li>AI 도구 로그인 (Claude, Gemini, ChatGPT 중 하나)</li>
+<li>GitHub 로그인 (1탄에서 만든 계정)</li>
+<li>Vercel 로그인 (GitHub 계정으로 연결)</li>
+<li>내 교과 <b>단원 1개</b>와 교과서·성취기준 (문항 근거)</li>
+<li>크롬 브라우저 (태블릿·크롬북 학생 화면 확인용 휴대폰도 있으면 좋음)</li>
+</ul></div>
+<div class="box"><h3>오늘의 진행 (예시 시간 배분)</h3>
+<div id="time"></div>
+<p class="small">1~5장 120분 기준 예시입니다. 6~8장 심화는 추가 차시(약 60분 이상)로 운영하길 권합니다.</p>
+</div>
+</div>
+<label class="done"><input type="checkbox" id="d0" data-done> 준비 완료</label>
+</div></section>
+
+<style>
+.stdg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+@media(max-width:900px){.stdg{grid-template-columns:1fr}}
+.ncic{display:block;background:var(--deep);color:#fff;text-decoration:none;border-radius:18px;padding:24px 26px;margin-bottom:18px;transition:transform .15s}
+.ncic:hover{transform:translateY(-3px)}
+.ncic small{display:block;color:var(--yel);font-weight:800;font-size:14px;margin-bottom:6px}
+.ncic b{display:block;font-size:clamp(22px,2.6vw,28px);line-height:1.2}
+.ncic span{display:inline-block;margin-top:16px;background:var(--yel);color:#141821;border-radius:10px;padding:10px 16px;font-weight:800}
+.ncic2{font-size:14.5px;margin:-6px 0 20px}.ncic2 a{color:var(--blue);font-weight:700}
+.code{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:15px}
+.code b{font:800 20px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--blue);background:var(--card);border-radius:8px;padding:8px 10px}
+#std-text{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);color:var(--ink);line-height:1.6;resize:vertical}
+.stdbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 4px;font-size:13.5px;color:var(--mut)}
+.stdbar button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font-weight:700;min-height:36px}
+.stdon{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:800}
+</style>
+<!-- 성취기준 -->
+<section class="s" id="std"><div class="w">
+<div class="chap">만들기 전에</div>
+<h2>성취기준부터 확인하고 만들기</h2>
+<p class="lead">골든벨 문항, 게임 속 문제, 방탈출 단서 모두 <mark>성취기준에서 출발</mark>해야 재미만 있는 앱이 아니라 수업이 되는 앱이 됩니다. 국가교육과정정보센터(NCIC)에서 내 교과 성취기준을 찾아 오른쪽 칸에 붙여 두면, 이 페이지의 프롬프트 생성기와 1장 문항 프롬프트에 자동으로 들어갑니다.</p>
+<div class="stdg">
+<div>
+<a class="ncic" href="https://ncic.re.kr/inv/org/list.do" target="_blank" rel="noopener"><small>NCIC 국가교육과정정보센터</small><b>우리나라 교육과정<br>문서 바로 가기</b><span>새 창으로 열기 ↗</span></a>
+<p class="ncic2">주소: ncic.re.kr/inv/org/list.do · 첫 화면: <a href="https://ncic.re.kr/" target="_blank" rel="noopener">ncic.re.kr</a></p>
+<ol class="step">
+<li><b>교육과정 시기 고르기</b>'우리나라 교육과정' 목록에서 <strong>2022 개정</strong> 교육과정을 선택합니다.</li>
+<li><b>중학교 교과 문서 열기</b>학교급에서 중학교(공통 교육과정)를 고르고, 내 교과 문서(PDF 또는 HWP)를 내려받습니다.</li>
+<li><b>성취기준 찾기</b>문서의 '내용 체계 및 성취기준'에서 오늘 단원 영역을 찾습니다. 오른쪽 코드 형식으로 Ctrl+F 검색하면 빠릅니다.</li>
+<li><b>해설까지 함께 복사</b>성취기준 문장과 함께 '성취기준 해설', '성취기준 적용 시 고려 사항'도 복사합니다. AI가 범위를 지키는 데 큰 도움이 됩니다.</li>
+<li><b>오른쪽 칸에 붙여 넣기</b>붙여 넣은 내용은 이 브라우저에 저장되어 다음에 열어도 남아 있습니다.</li>
+</ol>
+<div class="note"><b>적용 학년 확인</b> · 2022 개정 교육과정은 2025년 중학교 1학년부터 학년별로 적용되어 2027학년도에 중학교 전 학년에 적용됩니다. 2015 개정이 적용되는 학년의 수업이라면 NCIC 목록에서 2015 개정 문서를 확인하세요.</div>
+</div>
+<div class="box">
+<div class="fld"><label for="std-sub">교과</label><select id="std-sub"></select></div>
+<div class="code"><b id="std-code"></b><span id="std-tip"></span></div>
+<div class="fld" style="margin:0"><label for="std-text">내 단원 성취기준 붙여 넣기</label>
+<textarea id="std-text" placeholder="예) [9과○○-○○] 성취기준 문장&#10;성취기준 해설: …&#10;적용 시 고려 사항: …"></textarea></div>
+<div class="stdbar"><span id="std-st">아직 붙여 넣은 성취기준이 없습니다.</span><button type="button" id="std-clr">지우기</button></div>
+<div class="pw"><div class="lab"><span>성취기준 분석 프롬프트</span><button class="cp" type="button" data-copy="stdp">복사</button></div><pre class="p" id="stdp"></pre></div>
+<p class="small">코드 형식은 중학교 1~3학년군 성취기준의 일반적인 표기 예시입니다. 실제 코드와 문장은 NCIC 문서에서 확인하세요.</p>
+</div>
+</div>
+<label class="done"><input type="checkbox" id="d6" data-done> 성취기준 확인 완료: 내 단원 성취기준을 붙여 넣었다</label>
+</div></section>
+
+<style>
+#time .r{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14.5px;margin:7px 0}
+#time .r i{display:block;height:14px;border-radius:7px;background:var(--blue)}
+#time .r:nth-child(even) i{background:var(--yel)}
+.bld{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px}
+@media(max-width:900px){.bld{grid-template-columns:1fr}}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label,.fld .lt{font-weight:800;font-size:14.5px}
+.fld select,.fld input[type=text],.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14.5px;background:var(--card);cursor:pointer;min-height:40px}
+.chips input{accent-color:var(--blue);width:17px;height:17px}
+#out{min-height:420px}
+</style>
+<!-- 프롬프트 생성기 -->
+<section class="s alt" id="builder"><div class="w">
+<div class="chap">공통 도구</div>
+<h2>내 교과 프롬프트 생성기</h2>
+<p class="lead">교과·단원·앱 종류를 고르면 오늘 실습에 쓸 <b>첫 프롬프트</b>가 완성됩니다. 복사해서 AI에게 붙여 넣고 시작하세요. 각 장에는 더 자세한 프롬프트가 있습니다.</p>
+<div class="bld">
+<form class="box" id="bf">
+<div class="g2" style="gap:12px">
+<div class="fld"><label for="b-sub">교과</label><select id="b-sub"></select></div>
+<div class="fld"><label for="b-gr">학년</label><select id="b-gr"><option>중학교 1학년</option><option selected>중학교 2학년</option><option>중학교 3학년</option></select></div>
+</div>
+<div class="fld"><label for="b-unit">단원 (직접 입력)</label><input type="text" id="b-unit" value="물질의 구성 - 원소와 원자"></div>
+<div class="fld"><label for="b-type">앱 종류</label><select id="b-type">
+<option value="quiz">1장 버전 1 · 교사 화면 골든벨</option>
+<option value="rank">1장 버전 2 · 학생 핸드폰 실시간 랭킹 골든벨</option>
+<option value="present">2장 · 교사가 조정하는 실시간 퀴즈</option>
+<option value="study">6장 · 날씨·급식·기록이 있는 학습 앱</option>
+<option value="exam">7장 · 서·논술형 시험 앱</option>
+<option value="jump">3장 · 횡스크롤 점프 퀴즈 게임</option>
+<option value="race">3장 · 레이싱 퀴즈 게임</option>
+<option value="escape">3장 · 방탈출 게임</option>
+</select></div>
+<div class="g2" style="gap:12px">
+<div class="fld"><label for="b-n">문항 수</label><select id="b-n"><option>10</option><option>20</option><option selected>30</option></select></div>
+<div class="fld"><label for="b-sty">디자인 스타일</label><select id="b-sty"></select></div>
+</div>
+<div class="fld"><span class="lt">추가 기능</span>
+<div class="chips">
+<label><input type="checkbox" id="x-timer" checked>제한시간</label>
+<label><input type="checkbox" id="x-wrong" checked>오답노트</label>
+<label><input type="checkbox" id="x-sound">효과음</label>
+<label><input type="checkbox" id="x-rank">최고 점수 기록</label>
+<label><input type="checkbox" id="x-touch" checked>태블릿 터치 대응</label>
+<label><input type="checkbox" id="x-exp" checked>문항 해설</label>
+</div></div>
+</form>
+<div class="pw" style="margin:0"><div class="lab"><span>생성된 프롬프트</span><button class="cp" type="button" data-copy="out">복사</button></div><pre class="p" id="out"></pre></div>
+</div>
+</div></section>
+
+<style>
+.qdata{font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace!important}
+.route{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 28px}
+.route div{flex:1 1 120px;border-radius:12px;padding:12px 14px;color:#fff;font-weight:800;font-size:15px;line-height:1.3}
+.route small{display:block;font-weight:500;font-size:12.5px;opacity:.9}
+.route .r0{background:#14213D}.route .r1{background:#2448d8}.route .r2{background:#0f8a5f}.route .r3{background:#7048e8}.route .r4{background:#e8590c}.route .r5{background:linear-gradient(135deg,#ffc83d,#f0a800);color:#3a2a00}
+.vh{display:flex;gap:14px;align-items:center;margin:38px 0 6px;background:#14213D;color:#fff;border-radius:14px;padding:14px 18px}
+.vh>span{flex:none;background:#2448d8;border-radius:10px;padding:6px 12px;font-weight:800}
+.vh.v2>span{background:linear-gradient(135deg,#ffc83d,#f0a800);color:#3a2a00}
+.vh b{display:block;font-size:clamp(18px,2.2vw,22px)}.vh small{color:#c9d2ff;font-size:13.5px}
+.ver .box{border-width:2px}.ver .box:first-child{border-color:#14213D}.ver .box:last-child{border-color:var(--yel)}
+:root[data-theme=dark] .ver .box:first-child{border-color:#5a6fb0}
+</style>
+<!-- 1장 -->
+<section class="s" id="quiz"><div class="w">
+<div class="chap">1장</div>
+<h2>도전 골든벨 퀴즈 웹앱 만들기</h2>
+<p class="lead">단순한 4지선다 대신, 반 전체가 함께 도전하고 문제마다 생존자가 줄어들다 마지막 문제에서 종이 울리는 <mark>'우리반 골든벨'</mark>을 만듭니다. 교실 TV에 띄우는 화려한 발표자 화면과, 단계별로 어려워지는 문항이 핵심입니다. 맨 위 화면에서 먼저 체험해 보세요.</p>
+<div class="note warn"><b>저작권 주의</b> · 방송 프로그램의 로고, 음악, 무대 이미지는 쓰지 않습니다. 앱 이름은 '우리반 골든벨', '덕계 골든벨'처럼 짓고, 종 그림과 효과음은 AI가 코드로 새로 만들게 합니다.</div>
+
+<h3>진행 흐름 (30문항 예시)</h3>
+<div class="route">
+<div class="r0">오프닝<small>조명·종 등장</small></div>
+<div class="r1">1~10번 기본<small>개념 용어, 20초</small></div>
+<div class="r2">11~15번 응용<small>적용·계산, 25초</small></div>
+<div class="r3">패자부활전<small>탈락자 전원 재도전</small></div>
+<div class="r4">16~29번 심화<small>추론·서술, 30초</small></div>
+<div class="r5">30번 골든벨<small>금빛 무대, 종 울림</small></div>
+</div>
+
+<div class="g2">
+<div class="box"><h3>방송 규칙을 웹앱 기능으로 바꾸기</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>골든벨 규칙</th><th>웹앱 기능</th></tr></thead>
+<tbody>
+<tr><td>갈수록 어려워지는 문제</td><td>단계 배지(기본·응용·심화·골든벨), 단계마다 색과 제한시간이 달라짐</td></tr>
+<tr><td>화이트보드에 답 쓰기</td><td>단답·서술형 중심, 시간 종료 후 '보드 들어!' 화면</td></tr>
+<tr><td>정답 공개의 긴장감</td><td>드럼롤 효과음 후 카드 뒤집기로 정답 공개</td></tr>
+<tr><td>틀리면 탈락</td><td>생존자 수 카운터가 숫자 애니메이션으로 줄어듦</td></tr>
+<tr><td>패자부활전</td><td>정해진 문제 뒤 부활 미션 화면 자동 등장</td></tr>
+<tr><td>찬스</td><td>힌트 찬스, 친구 찬스 버튼 각 1회</td></tr>
+<tr><td>골든벨!</td><td>무대가 금색으로 바뀌고 종이 흔들리며 꽃가루</td></tr>
+</tbody></table></div></div>
+<div class="ver" style="display:grid;gap:16px">
+<div class="box"><h3>버전 1 · 교사 화면에서 다 같이 <span class="small">(1단계)</span></h3><p>교사 PC를 TV에 연결해 한 화면으로 진행하고, 학생은 <b>미니 화이트보드</b>에 답을 써서 듭니다. 교사가 탈락 인원만 입력하면 되므로 학생 기기와 가입이 필요 없습니다. 키보드 ← →, 스페이스로 진행합니다.</p></div>
+<div class="box"><h3>버전 2 · 학생 핸드폰 랭킹전 <span class="small">(2단계)</span></h3><p>교사 화면과 학생 화면이 <b>따로</b> 있습니다. 학생은 핸드폰에서 닉네임으로 입장하고, 교사가 [시작]을 누르면 함께 풉니다. 빨리 맞힐수록 점수가 높고, 교사 화면에 랭킹이 실시간으로 뜹니다.</p></div>
+</div>
+</div>
+
+<h3 style="margin-top:36px">만드는 순서</h3>
+<div class="g2">
+<ol class="step">
+<li><b>공통 준비 · 문항 30개 만들기</b><a href="#std">성취기준</a> 칸에 단원 성취기준을 붙여 둔 뒤, 아래 교과 탭 프롬프트로 단계·허용 답안·힌트가 들어간 문항을 받습니다.</li>
+<li><b>교사가 검수하기</b>골든벨은 단답형이라 <strong>정답이 하나로 딱 떨어지는지</strong>, 띄어쓰기·동의어 같은 허용 답안이 빠지지 않았는지가 중요합니다.</li>
+<li><b>1단계 · 교사 화면 골든벨</b>버전 1 프롬프트로 TV에 띄워 다 같이 푸는 발표자 화면을 만듭니다.</li>
+</ol>
+<ol class="step" start="4" style="counter-reset:s 3">
+<li><b>2단계 · 학생 핸드폰 랭킹 골든벨</b>2장의 Firebase를 준비한 뒤, 버전 2 프롬프트로 교사 화면과 학생 화면을 따로 만듭니다.</li>
+<li><b>연출 업그레이드와 리허설</b>교실 TV 전체 화면, 학생 핸드폰 2~3대로 미리 접속 테스트를 합니다.</li>
+<li><b>저장하고 배포</b>5장 순서대로 GitHub와 Vercel에 올립니다.</li>
+</ol>
+</div>
+
+<h3 style="margin-top:30px">공통 준비 · 교과별 골든벨 문항 생성 프롬프트</h3>
+<div class="tabs" role="tablist" id="qtabs"></div>
+<div class="pw"><div class="lab"><span id="qlab">문항 생성 프롬프트</span><button class="cp" type="button" data-copy="qp">복사</button></div><pre class="p" id="qp"></pre></div>
+
+<div class="vh"><span>1단계</span><div><b>버전 1 · 교사 화면에서 다 같이 푸는 골든벨</b><small>TV 한 화면 · 학생은 미니 화이트보드 · 가입 필요 없음</small></div></div>
+<div class="pw"><div class="lab"><span>버전 1 프롬프트 · 우리반 골든벨 발표자 화면</span><button class="cp" type="button">복사</button></div><pre class="p">[역할] 너는 TV 퀴즈쇼 무대 연출 경험이 있는 웹 개발자이자 모션 디자이너야.
+[목표] 교실 TV(전자칠판)에 띄워 반 전체가 함께하는 '우리반 골든벨' 발표자 화면 웹앱을 만들어 줘. 학생은 각자 미니 화이트보드에 답을 쓰고 동시에 들어 올린다.
+[중요] 실제 방송 프로그램의 로고·음악·무대 이미지는 쓰지 말고 모두 오리지널로 만들어 줘.
+
+[화면 흐름]
+1. 오프닝: 어두운 무대에 조명이 켜지며 제목과 금색 종이 등장, 참가 인원 입력, '도전 시작'
+2. 문제 화면: 단계 배지(기본/응용/심화/골든벨, 단계마다 색이 다름), 문제 번호(12/30), 아주 큰 문제 글씨, 원형 카운트다운 타이머(문항별 시간), 남은 5초는 빨간 깜빡임과 째깍 소리
+3. 시간 종료: '보드 들어!' 큰 글씨 연출
+4. 정답 공개: 드럼롤 1.5초 후 정답 카드가 뒤집히며 등장 + 해설
+5. 생존자 입력: 교사가 탈락 인원을 +/- 버튼으로 입력하면 생존자 카운터가 숫자 애니메이션으로 줄어듦
+6. 패자부활전: 15번 문제 뒤 자동 등장, 부활 문제 1개, 부활 인원 입력
+7. 찬스: 힌트 찬스(힌트 공개), 친구 찬스(30초 상의 타이머) 각 1회, 사용하면 버튼 비활성
+8. 골든벨 문제(마지막): 무대가 금색으로 바뀌고 조명이 가운데로 모이는 연출
+9. 엔딩: 성공하면 종이 흔들리며 울리고 금색 꽃가루, 실패하면 '골든벨 아쉽게 실패'와 최후 생존자 수
+
+[발표자 조작]
+- → 또는 스페이스: 다음 / ←: 이전 / T: 타이머 시작·정지 / A: 정답 공개 / F: 전체 화면 / M: 소리 켜기·끄기
+- 화면 아래 교사 메모(정답·허용 답안·해설)는 H 키로 숨기기·보이기
+- 새로고침해도 진행 상황이 유지되도록 localStorage 저장
+
+[디자인]
+- 짙은 남색(#14213D) 무대, 금색(#FFC83D) 강조, 흰 글씨. 단계 색: 기본 파랑, 응용 초록, 심화 주황, 골든벨 금색
+- radial-gradient 스포트라이트, 금속 광택 그라디언트 제목, 부드러운 glow
+- 글꼴: 제목 Black Han Sans, 본문 Pretendard (CDN)
+- 교실 뒤에서도 보이게 문제 글씨 최소 48px, 16:9 화면에 꽉 차게
+
+[기술] HTML·CSS·JS를 index.html 하나에. 효과음은 Web Audio API로 직접 만들고(외부 음원 없음), 꽃가루는 Canvas. 문항은 맨 위 const QUESTIONS = [...]에 분리.
+[문항 데이터]
+(검수한 JSON 붙여 넣기)
+
+전체 코드를 생략 없이 주고, 수업 전 리허설 체크리스트 5개를 알려 줘.</pre></div>
+
+<div class="vh v2"><span>2단계</span><div><b>버전 2 · 학생 핸드폰 실시간 랭킹 골든벨</b><small>교사 화면과 학생 화면이 다름 · 닉네임 입장 · 빨리 맞힐수록 높은 점수 · Firebase 필요</small></div></div>
+<div class="route">
+<div class="r0">닉네임 입장<small>학생 핸드폰, 방 코드·QR</small></div>
+<div class="r1">대기실<small>교사 화면에 닉네임 실시간</small></div>
+<div class="r2">교사가 시작<small>3·2·1 후 모두 동시에</small></div>
+<div class="r3">동시 풀이<small>정답자 도착 순서 실시간</small></div>
+<div class="r4">정답 공개<small>문제별 순위 변동</small></div>
+<div class="r5">결과 발표<small>3위→2위→1위 시상대</small></div>
+</div>
+<div class="g2">
+<div class="box"><h3>교사 화면 (TV)</h3><ul class="ck">
+<li>방 코드·QR 코드, 들어온 닉네임이 타일로 실시간 표시</li>
+<li>[시작]을 누르면 모든 학생 화면이 함께 시작</li>
+<li>풀이 중: 제출 수, 정답자 도착 순서(1등 ○○○…)</li>
+<li>정답 공개 후: 순위표 막대가 위아래로 움직이며 갱신</li>
+<li>결과 발표: 드럼롤과 함께 3위→2위→1위 시상대</li>
+</ul></div>
+<div class="box"><h3>학생 화면 (핸드폰)</h3><ul class="ck">
+<li>방 코드 + 닉네임으로 입장, 실명 입력 금지 안내</li>
+<li>교사가 시작하기 전까지 대기실, 넘길 수 없음</li>
+<li>문제와 큰 보기 버튼 또는 답 입력칸</li>
+<li>제출 후 정답·오답, 이번 문제 점수, 내 순위</li>
+<li>마지막에 내 최종 순위와 점수</li>
+</ul></div>
+</div>
+<div class="note">Firebase 준비는 <a href="#present">2장</a>의 'Firebase 준비' 4단계와 같습니다. 2장을 먼저 실습한 뒤 버전 2를 만들면 수월합니다.</div>
+<div class="pw"><div class="lab"><span>버전 2 프롬프트 · 학생 핸드폰 실시간 랭킹 골든벨</span><button class="cp" type="button">복사</button></div><pre class="p">[역할] 너는 실시간 퀴즈 게임 플랫폼을 만드는 웹 개발자이자 UI 디자이너야.
+[목표] 학생이 각자 핸드폰으로 닉네임 입장해 함께 푸는 '우리반 골든벨 랭킹전' 웹앱을 만들어 줘. 교사 화면(TV)과 학생 화면(핸드폰)은 서로 다른 화면이고, 빨리 맞힐수록 높은 점수를 받아 교사 화면에 실시간 랭킹이 뜬다.
+[중요] 실제 방송 프로그램이나 상업 퀴즈 서비스의 로고·이름·음악은 쓰지 말고 오리지널로 만들어 줘.
+
+[파일 구성]
+index.html(교사/학생 선택), host.html(교사 화면), play.html(학생 화면), questions.js(문항, 교사 화면만 불러옴), firebase.js(설정과 연결)
+
+[1. 입장과 대기실]
+- 교사: host.html을 열면 6자리 방 코드 자동 생성, 방 코드와 접속 주소, QR 코드(qrcode.js CDN)를 크게 표시
+- 학생: play.html에서 방 코드 + 닉네임(2~8자) 입력. "실명 대신 별명을 쓰세요" 안내, 같은 닉네임이면 뒤에 숫자 붙이기
+- 교사 화면에 들어온 닉네임이 타일로 하나씩 튀어나오며 표시, 참가 인원 수
+- 학생 화면은 "선생님이 시작하면 시작됩니다" 대기 화면
+
+[2. 함께 시작]
+- 교사가 [시작]을 누르면 모든 학생 화면이 3·2·1 카운트다운 후 동시에 첫 문제 시작
+- 시작 시각과 제출 시각은 Firebase 서버 시간(serverTimestamp, .info/serverTimeOffset) 기준으로 계산해 기기 시계 차이로 불공평하지 않게
+
+[3. 문제 풀이]
+- 학생 화면: 문제, 남은 시간 막대, 객관식은 큰 색깔 보기 버튼 4개, 단답형은 입력칸 + 제출. 한 번 제출하면 수정 불가
+- 교사 화면: 큰 문제 글씨, 원형 타이머, 제출 수(18/25), '정답자 도착 순서' 목록이 실시간으로 쌓임(1등 닉네임, 2등…)
+- 점수: 정답이면 기본 500점 + 남은 시간 비율 × 500점(빠를수록 높음), 오답·미제출 0점. 3문제 연속 정답이면 보너스 100점
+- 채점은 교사 화면(host)이 한다. 학생 화면에는 정답을 보내지 말고 문제와 보기만 보낸다(학생이 개발자 도구로 정답을 보지 못하게)
+
+[4. 정답 공개와 랭킹]
+- 시간이 끝나거나 교사가 [정답 공개]를 누르면 정답과 해설 표시
+- 이번 문제 빠른 정답자 TOP 5
+- 전체 순위표(상위 10명): 순위가 바뀌면 막대가 위아래로 부드럽게 이동, 오른 순위는 ▲ 표시
+- 학생 화면: 정답/오답, 이번 문제 점수, 현재 내 순위
+- 교사가 [다음 문제]를 눌러야 다음으로 진행
+
+[5. 결과 발표]
+- 마지막 문제 후 교사가 [결과 발표]를 누르면 드럼롤과 함께 3위 → 2위 → 1위 순서로 시상대에 닉네임 등장, 1위는 금색 조명과 꽃가루
+- 이어서 전체 순위표
+- 학생 화면에 내 최종 순위와 점수, 맞힌 문제 수
+
+[선택 기능] 시작 전 교사가 '생존 모드'를 켜면 틀린 학생은 탈락해 관전 화면으로 바뀌고, 교사 화면에 생존자 수가 표시된다
+
+[디자인]
+- 교사 화면: 짙은 남색(#14213D) 무대, 금색(#FFC83D) 강조, 16:9 TV에 꽉 차게, 문제 글씨 최소 48px
+- 학생 화면: 핸드폰 세로 화면 전용, 엄지로 누르기 쉬운 큰 버튼(최소 64px), 제출·정답·오답에 진동(navigator.vibrate)과 색 피드백
+- 글꼴: 제목 Black Han Sans, 본문 Pretendard (CDN). 효과음은 Web Audio API로 교사 화면에서만
+
+[기술]
+- Firebase Realtime Database, CDN 모듈 SDK. 빌드 도구 없이 Vercel 정적 배포
+- 데이터 경로: rooms/{방코드}/state(단계, 문제 번호, 시작 시각, 공개 여부), rooms/{방코드}/current(정답 없는 문제와 보기), rooms/{방코드}/players/{id}(닉네임, 점수, 연속 정답), rooms/{방코드}/answers/{문제번호}/{id}(답, 제출 시각)
+- 학생이 새로고침하거나 잠깐 끊겨도 같은 닉네임으로 다시 이어지게(localStorage에 id 저장)
+- 실명·학번 저장 금지, 교사 화면에 [방 데이터 삭제] 버튼
+
+[설정값] 아래 firebaseConfig를 사용해
+(2장에서 복사한 firebaseConfig 붙여 넣기)
+
+[문항 데이터]
+(검수한 JSON 붙여 넣기 · 객관식은 options와 answer 번호, 단답형은 accept 배열)
+
+[순서] 먼저 Firebase 데이터베이스 규칙을 어떻게 설정할지 알려 주고, 파일별 전체 코드를 생략 없이 준 다음, 학생 핸드폰 2대로 미리 테스트하는 방법을 알려 줘.</pre></div>
+
+<h3 style="margin-top:30px">업그레이드 · 무대 연출 (버전 1·2 공통)</h3>
+<div class="pw"><div class="lab"><span>방송 무대 수준 연출</span><button class="cp" type="button">복사</button></div><pre class="p">지금 골든벨 앱의 기능은 그대로 두고 교사 화면 연출만 방송 무대 수준으로 업그레이드해 줘.
+1. 오프닝: 무대 바닥에서 빛줄기 3개가 좌우로 훑고, 제목이 금속 광택으로 한 번 반짝임
+2. 문제 전환: 화면이 가운데에서 갈라지며 다음 문제 등장 (0.6초)
+3. 타이머: 줄어들수록 초록 → 주황 → 빨강, 마지막 3초는 화면 테두리가 맥박처럼 깜빡임
+4. 정답 공개: 카드 3D 뒤집기 + 정답 글자에 빛 번짐
+5. 숫자(생존자·점수): 슬롯머신처럼 굴러가며 바뀜
+6. 엔딩·시상: 종 흔들림, 금색 꽃가루 3초, 화면 전체 금빛 플래시
+7. 기기 설정이 '동작 줄이기'(prefers-reduced-motion)면 애니메이션을 줄이기
+바뀐 부분을 먼저 목록으로 알려 주고 전체 코드를 줘.</pre></div>
+
+<h3 style="margin-top:30px">자주 쓰는 수정 프롬프트</h3>
+<div class="g2">
+<div class="pw"><div class="lab"><span>오류가 날 때</span><button class="cp" type="button">복사</button></div><pre class="p">화면이 하얗게 나와. 크롬에서 F12를 눌러 Console에 나온 오류를 붙여 넣을게. 원인을 설명하고, 고친 전체 코드를 다시 줘.
+(오류 메시지 붙여 넣기)</pre></div>
+<div class="pw"><div class="lab"><span>난이도·진행 조정</span><button class="cp" type="button">복사</button></div><pre class="p">다른 기능은 그대로 두고 아래만 바꿔 줘.
+- 패자부활전을 10번과 20번 뒤 두 번으로
+- 심화 단계 제한시간을 40초로
+- 정답 공개 전에 '정답은~' 글자가 한 글자씩 나타나는 연출 추가
+바뀐 부분이 어디인지 먼저 알려 주고 전체 코드를 줘.</pre></div>
+</div>
+<div class="note"><b>교사 검수 포인트</b> · 단답형 정답이 하나로 정해지는가 · 허용 답안(띄어쓰기, 한자어·고유어, 단위 표기)을 빠짐없이 넣었는가 · 심화 문항이 교육과정 범위를 넘지 않는가 · 골든벨 문제는 어렵되 수업에서 다룬 내용인가. 문항은 AI가 아니라 선생님 이름으로 학생에게 나갑니다.</div>
+<label class="done"><input type="checkbox" id="d1" data-done> 1장 완료: 골든벨 버전 1(또는 버전 2)이 실행된다</label>
+</div></section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:20px 0}
+@media(max-width:860px){.sim{grid-template-columns:1fr}}
+.scr{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.scr .t{display:flex;justify-content:space-between;padding:10px 16px;font-weight:800;font-size:14px;color:#fff;background:#141821}
+.scr.st .t{background:var(--blue)}
+.scr .in{padding:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ctl button{border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:var(--soft);color:var(--ink);min-height:44px}
+.ctl button.pri{background:var(--blue);color:#fff}
+.vb{display:grid;grid-template-columns:2.2em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.vb i{display:block;height:18px;border-radius:5px;background:var(--blue);transition:width .3s}
+.vb.ans i{background:var(--ok)}
+.sopt{display:grid;gap:8px}
+.sopt button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;font-weight:700;min-height:48px}
+.sopt button.me{border-color:var(--blue);background:var(--soft)}
+.sopt button.ok{border-color:var(--ok)}
+.sopt button:disabled{cursor:default}
+.lock{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);margin-top:10px;min-height:22px}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center;margin:18px 0}
+.arch div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 10px;font-weight:700;font-size:15px}
+.arch div small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.arch .db{border-color:var(--yel);background:light-dark(#fffbe6,#2a2610)}
+.arch span{font-size:22px;color:var(--blue);font-weight:800}
+@media(max-width:700px){.arch{grid-template-columns:1fr}.arch span{transform:rotate(90deg)}}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.lv{grid-template-columns:1fr}}
+.lv .box b.k{display:inline-block;background:var(--deep);color:#fff;border-radius:6px;padding:2px 9px;font-size:13px;margin-bottom:8px}
+</style>
+<!-- 2장 -->
+<section class="s alt" id="present"><div class="w">
+<div class="chap">2장</div>
+<h2>교사 화면이 학생 화면을 조정하는 웹앱</h2>
+<p class="lead">교사가 '다음 문제'를 누르면 모든 학생 화면이 함께 넘어가고, 학생 응답이 교사 화면에 실시간 막대그래프로 모입니다. 퀴즈쇼형 수업 도구를 직접 만드는 장입니다.</p>
+
+<h3>직접 눌러 보기 · 교사 화면과 학생 화면</h3>
+<p class="small">체험용 시뮬레이션입니다. 학생 화면에서 답을 고르면 가상 학생 24명의 응답이 함께 들어옵니다.</p>
+<div class="sim">
+<div class="scr"><div class="t"><span>교사 화면 (발표자)</span><span id="t-code">방 코드 482915</span></div><div class="in">
+<div class="small" id="t-q"></div>
+<h3 id="t-qt" style="margin:4px 0 6px"></h3>
+<div class="ctl">
+<button type="button" id="t-prev">이전</button><button type="button" class="pri" id="t-next">다음 문제</button>
+<button type="button" id="t-rev">정답 공개</button><button type="button" id="t-lock">응답 잠금</button><button type="button" id="t-rst">응답 초기화</button>
+</div>
+<div id="t-bars"></div>
+<div class="small" id="t-cnt"></div>
+</div></div>
+<div class="scr st"><div class="t"><span>학생 화면 (태블릿)</span><span>12번 학생</span></div><div class="in">
+<div class="small" id="s-q"></div>
+<h3 id="s-qt" style="margin:4px 0 12px"></h3>
+<div class="sopt" id="s-opt"></div>
+<div class="lock" id="s-msg"></div>
+</div></div>
+</div>
+
+<h3 style="margin-top:30px">원리 · 화면끼리 어떻게 연결될까?</h3>
+<div class="arch">
+<div>교사 화면<small>teacher.html · 버튼으로 상태 변경</small></div><span>→</span>
+<div class="db">실시간 저장소<small>현재 문제 번호, 정답 공개 여부, 잠금, 학생 응답</small></div><span>→</span>
+<div>학생 화면들<small>student.html · 상태를 듣고 따라 바뀜</small></div>
+</div>
+<p>교사 화면은 <b>상태</b>(지금 몇 번 문제인지, 정답 공개 여부)만 저장소에 씁니다. 학생 화면은 그 상태를 계속 듣고 있다가 바뀌면 화면을 다시 그립니다. 저장소를 무엇으로 쓰느냐에 따라 세 단계로 나뉩니다.</p>
+<div class="lv">
+<div class="box"><b class="k">1단계 · 서버 없음</b><h3>한 컴퓨터, 두 창</h3><p>교사 PC의 모니터에는 발표자 화면(정답·메모), 빔프로젝터·TV에는 학생용 화면. 브라우저 기능 <code>BroadcastChannel</code>로 연결해 가입할 것이 없습니다.</p><p class="small">추천: 처음 실습, 전자칠판 수업</p></div>
+<div class="box"><b class="k">2단계 · 무료 DB</b><h3>학생 기기 실시간 연결</h3><p>학생이 각자 태블릿·크롬북으로 접속. Google의 <code>Firebase Realtime Database</code> 무료 요금제로 교사·학생 화면을 연결합니다.</p><p class="small">추천: 1인 1기기 수업</p></div>
+<div class="box"><b class="k">3단계 · 확장</b><h3>방 코드 + 응답 집계</h3><p>6자리 방 코드로 반별 입장, 응답 막대그래프, 정답자 순위, 수업 후 데이터 삭제 버튼까지. 2단계 앱을 체이닝으로 키웁니다.</p><p class="small">추천: 2단계 성공 후</p></div>
+</div>
+
+<h3 style="margin-top:30px">1단계 프롬프트 · 한 컴퓨터 두 창 (가입 없음)</h3>
+<div class="pw"><div class="lab"><span>BroadcastChannel 발표자 모드</span><button class="cp" type="button">복사</button></div><pre class="p">[목표] 교사용 발표자 화면과 학생용 큰 화면이 동기화되는 수업 퀴즈 웹앱을 만들어 줘.
+[파일 구성] index.html(두 화면 선택), teacher.html(교사용), screen.html(빔프로젝터용), quiz.js(문항 데이터)
+[교사 화면] 현재 문제 미리 보기, 다음 문제 미리 보기, 정답과 해설, 교사 메모, 버튼(이전/다음/정답 공개/타이머 30초 시작/화면 가리기)
+[학생용 큰 화면] 문제와 보기만 아주 크게, 타이머 카운트다운, 정답 공개 시 정답 강조 애니메이션
+[연결 방식] 같은 컴퓨터의 두 브라우저 창을 BroadcastChannel API로 연결. 서버·로그인 없이 동작. 새로고침해도 현재 문제가 유지되도록 localStorage에도 상태 저장
+[조건] 빌드 도구 없이 Vercel에 올리면 바로 동작하는 정적 파일. 교실 TV에서 잘 보이도록 큰 글씨, 높은 대비
+[문항] 중2 과학 '물질의 구성' 5문항을 quiz.js에 예시로 넣어 줘
+
+파일별 전체 코드를 주고, 교사가 두 창을 각각 어느 모니터에 띄우면 되는지 사용법도 알려 줘.</pre></div>
+
+<h3 style="margin-top:30px">2단계 · Firebase 준비 (교사가 5분 동안 직접 할 일)</h3>
+<div class="g2">
+<ol class="step">
+<li><b>프로젝트 만들기</b><a href="https://console.firebase.google.com/">console.firebase.google.com</a>에 학교 또는 개인 구글 계정으로 접속 → 프로젝트 추가 (애널리틱스는 꺼도 됨)</li>
+<li><b>Realtime Database 만들기</b>왼쪽 메뉴 '빌드' → Realtime Database → 데이터베이스 만들기 → 위치는 싱가포르(asia-southeast1) → 테스트 모드로 시작</li>
+<li><b>웹 앱 등록</b>프로젝트 개요 옆 톱니 → 프로젝트 설정 → '내 앱'에서 웹(&lt;/&gt;) 아이콘 → 앱 이름 입력 → 나오는 <code>firebaseConfig</code> 코드 전체 복사</li>
+<li><b>프롬프트에 붙이기</b>복사한 firebaseConfig를 아래 프롬프트의 [설정값] 자리에 붙여 넣습니다.</li>
+</ol>
+<div>
+<div class="note warn"><b>꼭 지킬 것</b><br>· 학생 실명·학번 등 개인정보를 저장하지 않기 (출석번호나 닉네임만)<br>· 테스트 모드 규칙은 30일 뒤 막히므로, 계속 쓰려면 규칙을 수정하기<br>· 수업이 끝나면 방 데이터 삭제 (앱에 삭제 버튼을 넣어 달라고 요청)</div>
+<div class="note">Firebase 설정값(apiKey 등)은 웹 페이지에 공개되는 값이라 코드에 넣어도 됩니다. 실제 보호는 <b>데이터베이스 규칙</b>이 담당하므로, 규칙을 '모두 허용'으로 오래 두지 마세요.</div>
+</div>
+</div>
+<div class="pw"><div class="lab"><span>2·3단계 프롬프트 · 학생 기기 실시간 연결</span><button class="cp" type="button">복사</button></div><pre class="p">[역할] 너는 학교 수업용 실시간 웹앱 개발자야.
+[목표] 교사 화면이 학생 화면을 조정하는 실시간 퀴즈 웹앱. 단원: 중2 과학 '물질의 구성'
+[파일] index.html(교사/학생 선택), teacher.html, student.html, quiz.js(문항), firebase.js(설정과 연결)
+
+[교사 화면]
+- 6자리 방 코드 자동 생성, 크게 표시 (학생 입장용)
+- 접속 학생 수 실시간 표시
+- 버튼: 이전 / 다음 문제 / 타이머 시작 / 정답 공개 / 응답 잠금 / 방 데이터 삭제
+- 학생 응답을 보기별 막대그래프로 실시간 표시, 정답 공개 후 정답률 표시
+
+[학생 화면]
+- 방 코드 + 출석번호(또는 닉네임)로 입장. 실명 입력칸은 만들지 마
+- 교사가 넘긴 문제만 보이고, 학생은 스스로 다음 문제로 넘어갈 수 없음
+- 보기를 고르면 '제출 완료' 표시, 잠금 상태면 선택 불가
+- 정답 공개 시 내 답의 정오 표시, 해설 보여 주기
+
+[기술]
+- Firebase Realtime Database, CDN 모듈 SDK 사용 (빌드 도구 없이 Vercel 정적 배포)
+- 데이터 경로: rooms/{방코드}/state (문제 번호, 공개, 잠금, 타이머 종료 시각), rooms/{방코드}/answers/{문제번호}/{학생ID}
+- 교사 화면은 간단한 4자리 PIN으로 열리게 (보안용이 아니라 학생이 실수로 들어오는 것 방지용)
+
+[설정값] 아래 firebaseConfig를 그대로 사용해
+(여기에 firebaseConfig 붙여 넣기)
+
+[순서] 먼저 Firebase 콘솔에서 데이터베이스 규칙을 어떻게 설정할지 알려 주고, 그다음 파일별 전체 코드를 생략 없이 줘.</pre></div>
+<label class="done"><input type="checkbox" id="d2" data-done> 2장 완료: 두 화면이 함께 넘어간다</label>
+</div></section>
+
+<style>
+.gm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 24px}
+@media(max-width:900px){.gm{grid-template-columns:1fr}}
+.gm .box{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.gm svg{display:block;width:100%;height:auto}
+.gm .bd{padding:18px 20px}
+.gm .bd p{font-size:15px}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;background:#1b1530;color:#efeaff;border-radius:18px;padding:clamp(20px,3vw,34px)}
+@media(max-width:800px){.lk{grid-template-columns:1fr}}
+.lk h3{color:#fff}
+.dials{display:flex;gap:12px;justify-content:center}
+.dial{display:grid;gap:6px;justify-items:center}
+.dial button{width:56px;height:40px;border:0;border-radius:10px;background:#3a2f63;color:#fff;font-size:18px;font-weight:800}
+.dial b{width:64px;height:76px;display:grid;place-items:center;font-size:38px;background:#0d0a1a;border:3px solid #a58cff;border-radius:12px;color:#ffd43b;font-variant-numeric:tabular-nums}
+.door{min-height:30px;text-align:center;font-weight:800;margin-top:14px}
+#lockbox.open .dial b{border-color:#4fd1a0;color:#4fd1a0}
+#tryl{display:block;margin:14px auto 0;background:#ffd43b;color:#141821;border:0;border-radius:10px;padding:10px 22px;font-weight:800;min-height:44px}
+</style>
+<!-- 3장 -->
+<section class="s" id="game"><div class="w">
+<div class="chap">3장</div>
+<h2>게임형 웹앱 만들기</h2>
+<p class="lead">문제를 풀어야 점프하고, 정답 차선으로 달리고, 자물쇠를 열어 탈출합니다. 학생들이 익숙한 게임의 <b>장르와 규칙</b>을 빌려 퀴즈를 감싸는 방식입니다.</p>
+<div class="note warn"><b>저작권 주의</b> · 마리오, 카트라이더 같은 실제 게임의 캐릭터·이름·이미지·음악은 쓰지 않습니다. 프롬프트에는 "마리오를 만들어 줘" 대신 <b>"횡스크롤 점프 게임 장르"</b>처럼 장르로 요청하고, 캐릭터는 학교 마스코트나 직접 디자인한 오리지널로 만드세요. 배포 주소는 누구나 볼 수 있습니다.</div>
+<div class="note">게임 속 문제와 방탈출 단서도 <a href="#std">성취기준</a> 칸에 붙여 둔 성취기준에서 출발하세요. 아래 게임 프롬프트의 단원 줄 바로 다음에 "[성취기준] (붙여 넣기)"를 한 줄 추가하면 됩니다.</div>
+<div class="gm">
+<div class="box">
+<svg viewBox="0 0 320 150" role="img" aria-label="횡스크롤 점프 게임 예시 그림"><rect width="320" height="150" fill="#7cc6ff"/><circle cx="270" cy="30" r="16" fill="#fff3a6"/><ellipse cx="70" cy="34" rx="30" ry="10" fill="#fff"/><rect y="120" width="320" height="30" fill="#5a3d1f"/><rect y="114" width="320" height="8" fill="#3fb34f"/><g font-family="Pretendard,sans-serif" font-weight="800" font-size="16" text-anchor="middle"><rect x="110" y="44" width="34" height="34" rx="4" fill="#ffb020" stroke="#7a4b00" stroke-width="2"/><text x="127" y="67" fill="#7a4b00">A</text><rect x="160" y="44" width="34" height="34" rx="4" fill="#ffb020" stroke="#7a4b00" stroke-width="2"/><text x="177" y="67" fill="#7a4b00">B</text><rect x="210" y="44" width="34" height="34" rx="4" fill="#ffb020" stroke="#7a4b00" stroke-width="2"/><text x="227" y="67" fill="#7a4b00">C</text></g><g transform="translate(60 84)"><rect width="24" height="30" rx="8" fill="#2448d8"/><circle cx="12" cy="-4" r="10" fill="#ffd9b0"/><rect x="2" y="-14" width="20" height="6" rx="3" fill="#ffd43b"/></g><rect x="250" y="88" width="30" height="26" fill="#3fb34f" stroke="#1d6b28" stroke-width="2"/></svg>
+<div class="bd"><h3>횡스크롤 점프 퀴즈</h3><p><b>규칙</b> 캐릭터가 오른쪽으로 달리다 물음표 블록에 닿으면 문제 등장 → 정답이 적힌 블록을 머리로 치면 코인과 함께 다음 구간으로. 오답 블록은 장애물로 변합니다.</p><p class="small">수업 활용: 단원 마무리, 개념 반복 암기</p></div></div>
+<div class="box">
+<svg viewBox="0 0 320 150" role="img" aria-label="레이싱 퀴즈 게임 예시 그림"><rect width="320" height="150" fill="#2b2f3a"/><polygon points="120,0 200,0 320,150 0,150" fill="#454b5c"/><g stroke="#fff" stroke-width="3" stroke-dasharray="12 10"><line x1="147" y1="0" x2="107" y2="150"/><line x1="173" y1="0" x2="213" y2="150"/></g><g font-family="Pretendard,sans-serif" font-weight="800" font-size="13" text-anchor="middle"><rect x="118" y="22" width="30" height="20" rx="4" fill="#ffd43b"/><text x="133" y="36" fill="#141821">H₂O</text><rect x="145" y="22" width="30" height="20" rx="4" fill="#ffd43b"/><text x="160" y="36" fill="#141821">O₂</text><rect x="172" y="22" width="30" height="20" rx="4" fill="#ffd43b"/><text x="187" y="36" fill="#141821">CO₂</text></g><g transform="translate(138 100)"><rect width="44" height="34" rx="9" fill="#ff4d6d"/><rect x="8" y="6" width="28" height="12" rx="4" fill="#bfe3ff"/><rect x="-4" y="22" width="10" height="12" rx="3" fill="#111"/><rect x="38" y="22" width="10" height="12" rx="3" fill="#111"/></g><text x="12" y="20" font-family="Pretendard,sans-serif" font-size="12" font-weight="700" fill="#ffd43b">물의 화학식은?</text></svg>
+<div class="bd"><h3>레이싱 퀴즈</h3><p><b>규칙</b> 3개 차선이 3개 보기. 문제가 뜨면 방향키(태블릿은 좌우 버튼)로 정답 차선으로 이동. 연속 정답이면 부스터, 오답이면 감속. 제한시간 안에 결승선 통과.</p><p class="small">수업 활용: 빠른 판단이 필요한 용어·공식·단어</p></div></div>
+<div class="box">
+<svg viewBox="0 0 320 150" role="img" aria-label="방탈출 게임 예시 그림"><rect width="320" height="150" fill="#1b1530"/><rect x="110" y="24" width="100" height="126" rx="6" fill="#5b3a29" stroke="#2c1b12" stroke-width="3"/><rect x="122" y="36" width="76" height="46" rx="4" fill="#6d4734"/><rect x="122" y="92" width="76" height="46" rx="4" fill="#6d4734"/><circle cx="196" cy="92" r="5" fill="#ffd43b"/><g transform="translate(232 70)"><rect width="56" height="44" rx="8" fill="#a58cff"/><path d="M12 0 v-12 a16 16 0 0 1 32 0 v12" fill="none" stroke="#a58cff" stroke-width="7"/><text x="28" y="30" font-family="Pretendard,sans-serif" font-weight="800" font-size="15" text-anchor="middle" fill="#1b1530">? ? ?</text></g><rect x="20" y="40" width="64" height="44" fill="#efe6c8" transform="rotate(-6 52 62)"/><text x="52" y="66" font-family="Pretendard,sans-serif" font-size="11" text-anchor="middle" fill="#5b3a29" transform="rotate(-6 52 62)">단서 쪽지</text></svg>
+<div class="bd"><h3>방탈출 게임</h3><p><b>규칙</b> 방 3개, 방마다 자물쇠 1개. 단원 문제의 답이 자물쇠 번호가 되고, 방 안의 물건을 누르면 단서가 나옵니다. 힌트 쿠폰 3장, 제한시간 15분, 탈출 엔딩.</p><p class="small">수업 활용: 단원 도입·정리, 모둠 협동</p></div></div>
+</div>
+
+<h3>미니 체험 · 방탈출 자물쇠</h3>
+<div class="lk">
+<div><h3>첫 번째 방: 실험실</h3><p>칠판에 쪽지가 붙어 있다. "1기압에서 순수한 물이 끓기 시작하는 온도(℃)가 문을 여는 번호다."</p><p style="color:#bfb3e6;font-size:14px">이런 자물쇠를 단원 문제로 바꾸면 방탈출 한 칸이 됩니다.</p></div>
+<div id="lockbox"><div class="dials" id="dials"></div><button id="tryl" type="button">문 열기</button><div class="door" id="door" aria-live="polite"></div></div>
+</div>
+
+<h3 style="margin-top:34px">게임 프롬프트 3종</h3>
+<div class="tabs" role="tablist" id="gtabs">
+<button type="button" role="tab" aria-selected="true" data-g="0">횡스크롤 점프</button>
+<button type="button" role="tab" aria-selected="false" data-g="1">레이싱</button>
+<button type="button" role="tab" aria-selected="false" data-g="2">방탈출</button>
+</div>
+<div class="gp"><div class="pw"><div class="lab"><span>횡스크롤 점프 퀴즈 프롬프트</span><button class="cp" type="button">복사</button></div><pre class="p">[목표] 횡스크롤 점프 게임 장르의 교육용 퀴즈 게임을 만들어 줘. 단원: 중1 수학 '정수와 유리수'
+[중요] 실제 상업 게임의 캐릭터·이름·그래픽·음악은 쓰지 말고 모두 오리지널로 만들어 줘.
+[캐릭터] 파란 후드티를 입은 학생 캐릭터, 노란 모자. 이미지 파일 없이 Canvas 도형으로 귀엽게 그려 줘
+[조작] 좌우 이동(방향키), 점프(스페이스바). 태블릿용 화면 하단 터치 버튼(◀ ▶ 점프)도 꼭 넣어 줘
+[게임 규칙]
+- 스테이지가 오른쪽으로 스크롤되고, 물음표 블록에 닿으면 게임이 잠시 멈추고 문제가 화면 위에 표시
+- 앞쪽에 보기 A·B·C 블록 3개가 나타나고, 정답 블록을 머리로 치면 코인 +10, 다음 구간 진행
+- 오답 블록을 치면 하트 1개 감소(총 3개), 해설을 2초 보여 줌
+- 10문제를 모두 통과하면 깃발 도착 엔딩 + 점수 + 틀린 문제 목록
+[느낌] 점프에 중력·가속도를 넣어 조작감 좋게, 배경은 구름이 천천히 움직이는 시차 스크롤
+[기술] index.html 파일 하나, Canvas API, 외부 이미지 없이 동작, 문항은 맨 위 QUIZ 배열에 분리
+전체 코드를 생략 없이 줘.</pre></div></div>
+<div class="gp" hidden><div class="pw"><div class="lab"><span>레이싱 퀴즈 프롬프트</span><button class="cp" type="button">복사</button></div><pre class="p">[목표] 레이싱 게임 장르의 교육용 퀴즈 게임. 단원: 중2 영어 '비교급과 최상급'
+[중요] 실제 게임의 카트·캐릭터·로고·음악은 쓰지 말고 오리지널 디자인으로 만들어 줘.
+[화면] 원근감 있는 3차선 도로가 아래로 흘러가는 탑뷰(또는 뒤에서 보는 시점), 내 차는 화면 아래
+[게임 규칙]
+- 화면 위에 문제가 뜨고, 잠시 뒤 각 차선에 보기 표지판(3개)이 다가옴
+- 방향키 ←→ 또는 화면 좌우 터치 버튼으로 정답 차선으로 이동해 표지판을 통과
+- 정답: 속도 증가, 3연속 정답이면 3초 부스터(불꽃 효과). 오답: 차가 흔들리며 감속
+- 전체 12문제, 남은 거리 막대, 경과 시간 표시. 결승선 통과 시 기록·정답률·오답 해설
+- 최고 기록은 localStorage에 저장해 '내 최고 기록' 표시
+[느낌] 속도감(도로 줄무늬 속도 변화), 결승선 연출, Web Audio API로 만든 짧은 효과음(켜기/끄기 버튼)
+[기술] index.html 하나, Canvas, 외부 이미지 없음, 문항은 QUIZ 배열로 분리
+전체 코드를 생략 없이 줘.</pre></div></div>
+<div class="gp" hidden><div class="pw"><div class="lab"><span>방탈출 게임 프롬프트</span><button class="cp" type="button">복사</button></div><pre class="p">[목표] 웹 방탈출 게임. 단원: 중3 사회 '인권과 헌법' (교과에 맞게 바꿔 사용)
+[스토리] 학생이 '잠긴 헌법 박물관'에 갇혔다. 방 3개를 차례로 탈출해야 한다.
+[방 구성]
+- 방마다 배경 일러스트(CSS·SVG로 제작), 클릭할 수 있는 물건 3~4개(액자, 책상 서랍, 금고 등)
+- 물건을 누르면 단서 쪽지 팝업 → 단서를 모아 문제를 풀면 자물쇠 번호(숫자 3자리 / 영어 단어 / 방향 순서)를 알 수 있음
+- 1번 방: 숫자 자물쇠, 2번 방: 단어 자물쇠, 3번 방: 개념 연결 퍼즐(드래그로 짝 맞추기)
+[시스템] 제한시간 15분 타이머, 힌트 쿠폰 3장(사용 시 단서 강조), 인벤토리 칸, 오답 시 자물쇠 흔들림
+[엔딩] 탈출 성공 화면(걸린 시간, 사용 힌트 수) / 시간 초과 화면(정답 해설 보기)
+[느낌] 어두운 박물관 분위기, 문이 열리는 애니메이션, 모바일 터치로도 진행 가능
+[기술] index.html 하나, 외부 이미지 없음, 문제·정답·단서는 맨 위 ROOMS 배열에 분리해서 교사가 쉽게 수정
+전체 코드를 생략 없이 줘.</pre></div></div>
+
+<div class="g2" style="margin-top:22px">
+<div class="box"><h3>게임은 한 번에 만들지 않습니다</h3>
+<ol class="step">
+<li><b>움직임만</b>캐릭터 이동·점프만 되는 버전부터</li>
+<li><b>문제 연결</b>블록·차선·자물쇠에 퀴즈 붙이기</li>
+<li><b>점수와 연출</b>하트, 코인, 효과음, 엔딩</li>
+<li><b>디자인</b>4장 방법으로 화면 다듬기</li>
+</ol>
+<p class="small">부록의 프롬프트 체이닝 기법입니다. 한 번에 다 요청하면 코드가 길어져 오류가 늘어납니다.</p></div>
+<div class="box"><h3>게임 수정 프롬프트 모음</h3>
+<div class="pw"><div class="lab"><span>조작감·난이도</span><button class="cp" type="button">복사</button></div><pre class="p">점프가 너무 둥둥 떠. 중력을 1.3배로 높이고 점프 높이는 그대로 유지해 줘.
+문제가 나오는 동안에는 캐릭터와 적이 완전히 멈추게 해 줘.
+난이도 선택(쉬움/보통/어려움)을 시작 화면에 넣고, 어려움은 제한시간을 절반으로 해 줘.</pre></div>
+<div class="pw"><div class="lab"><span>태블릿 대응</span><button class="cp" type="button">복사</button></div><pre class="p">크롬북과 태블릿에서도 하도록, 화면 하단에 반투명 터치 버튼을 넣어 줘. 버튼은 손가락 크기(최소 56px)로, 키보드가 있으면 버튼을 숨겨 줘. 화면을 가로로 돌렸을 때도 꽉 차게 맞춰 줘.</pre></div>
+</div>
+</div>
+<label class="done"><input type="checkbox" id="d3" data-done> 3장 완료: 게임 속에서 문제가 나온다</label>
+</div></section>
+
+<style>
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+@media(max-width:860px){.ba{grid-template-columns:1fr}}
+.stage{background:light-dark(#e9edf7,#0b0e17);border-radius:18px;padding:clamp(18px,3vw,34px);min-height:330px;display:grid;place-items:center}
+/* 기본형 */
+.dc{width:100%;max-width:400px;font-family:"Times New Roman",serif;background:#fff;color:#000;border:1px solid #999;padding:14px}
+.dc h4{margin:0 0 6px;font-size:18px}.dc p{margin:0 0 10px;font-size:14px}
+.dc .ob{display:block;width:100%;margin:5px 0;padding:6px;background:#eee;border:1px solid #888;text-align:left;font:14px serif;color:#000}
+.dc .meta{font-size:12px;color:#444}
+/* 업체형 */
+.dc.pro{font-family:Pretendard,sans-serif;border:0;border-radius:22px;padding:24px;background:linear-gradient(155deg,#ffffff,#f1f4ff);box-shadow:0 20px 50px rgba(36,72,216,.18),0 2px 6px rgba(0,0,0,.05)}
+.dc.pro .meta{display:flex;justify-content:space-between;color:#5b6478;font-weight:600;margin-bottom:14px}
+.dc.pro .meta span:last-child{background:#2448d8;color:#fff;border-radius:99px;padding:2px 10px}
+.dc.pro h4{font-size:21px;font-weight:800;letter-spacing:-.02em;color:#141821}
+.dc.pro p{color:#5b6478}
+.dc.pro .ob{background:#fff;border:2px solid #e1e6f4;border-radius:14px;padding:12px 14px;font:600 15px Pretendard,sans-serif;color:#141821;margin:8px 0;transition:all .18s}
+.dc.pro .ob:hover{border-color:#2448d8;transform:translateY(-2px);box-shadow:0 6px 16px rgba(36,72,216,.15)}
+.seg{display:inline-flex;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:none;color:var(--ink);border-radius:9px;padding:8px 16px;font-weight:800;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.rules{counter-reset:r;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+@media(max-width:700px){.rules{grid-template-columns:1fr}}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;position:relative;font-size:15px}
+.rules div::before{counter-increment:r;content:counter(r);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:8px;background:var(--yel);color:#141821;font-weight:800;display:grid;place-items:center}
+.rules b{display:block;font-size:16px}
+.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:900px){.pre{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pre button{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font-weight:800;font-size:15px;min-height:44px}
+.pre button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px light-dark(#d7e0ff,#26306a)}
+.sw{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:8px}.sw i{flex:1}
+.pre small{display:block;font-weight:500;color:var(--mut);font-size:12.5px;line-height:1.4}
+</style>
+<!-- 4장 -->
+<section class="s alt" id="design"><div class="w">
+<div class="chap">4장</div>
+<h2>업체가 만든 것 같은 디자인으로 다듬기</h2>
+<p class="lead">AI에게 "예쁘게 해 줘"라고만 하면 비슷비슷한 화면이 나옵니다. 업체 디자이너가 쓰는 <mark>색·글꼴·여백·그림자·움직임</mark>을 숫자와 용어로 지정하면 결과가 달라집니다.</p>
+<div class="ba">
+<div>
+<div class="seg" role="group" aria-label="디자인 비교"><button type="button" id="bb" aria-pressed="false">기본형</button><button type="button" id="ba" aria-pressed="true">업체형</button></div>
+<p id="bat"></p>
+</div>
+<div class="stage"><div class="dc pro" id="dcard">
+<div class="meta"><span>2단원 · 생물의 구성</span><span>4 / 10</span></div>
+<h4>식물 세포에만 있는 구조는?</h4>
+<p>알맞은 것을 고르세요.</p>
+<button class="ob" type="button">핵</button><button class="ob" type="button">세포벽</button><button class="ob" type="button">세포막</button>
+</div></div>
+</div>
+
+<h3 style="margin-top:36px">업체 디자인의 7가지 규칙 (프롬프트에 그대로 쓰기)</h3>
+<div class="rules">
+<div><b>색은 3가지만</b>주색 1, 보조색 1, 강조색 1을 HEX 코드로 지정. 예: 주색 #2448D8, 배경 #F5F7FF, 강조 #FFD43B</div>
+<div><b>글꼴 지정</b>"Pretendard 글꼴, 제목 800 굵기 28px, 본문 16px" 처럼 이름과 크기를 함께</div>
+<div><b>여백은 8의 배수</b>"간격은 8px 단위(8, 16, 24, 32)로 통일"이라고 쓰면 화면이 정돈됩니다</div>
+<div><b>모서리와 그림자 통일</b>"카드 모서리 20px, 부드럽고 넓게 퍼지는 그림자"</div>
+<div><b>아이콘은 라이브러리로</b>이모지 대신 "Lucide 아이콘(CDN) 사용"으로 통일감</div>
+<div><b>움직임은 짧게</b>"버튼에 마우스를 올리면 0.2초 동안 살짝 떠오르는 효과"</div>
+<div><b>화면 크기별 확인</b>"모바일 360px, 태블릿 768px, PC 1280px에서 모두 깨지지 않게"</div>
+<div><b>참고 화면 첨부</b>마음에 드는 앱 화면을 캡처해 이미지로 첨부하고 "이 분위기로" 요청 (로고·이미지는 복제하지 않기)</div>
+</div>
+
+<h3 style="margin-top:30px">스타일 프리셋 고르기</h3>
+<p class="small">눌러서 고르면 아래 리뉴얼 프롬프트에 색과 분위기가 자동으로 들어갑니다.</p>
+<div class="pre" id="pre"></div>
+<div class="pw"><div class="lab"><span>디자인 리뉴얼 프롬프트</span><button class="cp" type="button" data-copy="dp">복사</button></div><pre class="p" id="dp"></pre></div>
+<div class="g2">
+<div class="pw"><div class="lab"><span>디자인 시스템부터 정하기</span><button class="cp" type="button">복사</button></div><pre class="p">코드를 고치기 전에, 이 퀴즈 앱에 쓸 디자인 시스템을 먼저 표로 정리해 줘.
+- 색상 토큰(주색, 보조색, 배경, 글자, 성공, 오류)과 HEX 값
+- 글꼴과 크기 단계(제목, 소제목, 본문, 캡션)
+- 간격 단계, 모서리 둥글기, 그림자 2단계
+- 버튼(기본/강조/비활성) 상태별 모양
+내가 확인하면 그 시스템으로 전체 화면을 다시 만들어 줘.</pre></div>
+<div class="pw"><div class="lab"><span>세부 다듬기</span><button class="cp" type="button">복사</button></div><pre class="p">기능은 그대로 두고 디자인만 업그레이드해 줘.
+1. 시작 화면에 단원 주제를 나타내는 큰 SVG 일러스트 추가
+2. 정답이면 초록 체크 애니메이션, 오답이면 버튼이 좌우로 살짝 흔들리게
+3. 결과 화면 점수를 원형 진행 그래프로, 숫자가 0부터 올라가게
+4. 다크모드 자동 대응(prefers-color-scheme)
+5. 버튼, 카드, 그림자, 모서리를 한 가지 규칙으로 통일</pre></div>
+</div>
+<label class="done"><input type="checkbox" id="d4" data-done> 4장 완료: 디자인을 한 단계 올렸다</label>
+</div></section>
+
+<style>
+.dep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 26px}
+@media(max-width:900px){.dep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dep{grid-template-columns:1fr}}
+.dep div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:12px;padding:14px 16px;font-size:15px}
+.dep div:nth-child(even){border-top-color:var(--yel)}
+.dep b{display:block;font-size:17px;margin-bottom:4px}
+</style>
+<!-- 5장 -->
+<section class="s" id="deploy"><div class="w">
+<div class="chap">5장</div>
+<h2>GitHub에 저장하고 Vercel로 배포하기</h2>
+<p class="lead">1탄에서 배운 원리를 오늘 만든 내 앱에 적용합니다. 한 번 연결해 두면, 이후에는 <mark>GitHub 파일만 고치면 주소는 그대로, 내용은 자동 업데이트</mark>됩니다.</p>
+<div class="dep">
+<div><b>1. 파일 준비</b>AI가 준 코드를 메모장에 붙여 <code>index.html</code>로 저장 (인코딩 UTF-8). 여러 파일이면 이름을 정확히</div>
+<div><b>2. 저장소 만들기</b>GitHub 오른쪽 위 + → New repository → 이름 예: <code>science-quiz-2-1</code> → Public → Create</div>
+<div><b>3. 파일 올리기</b>uploading an existing file 또는 Add file → Upload files → 끌어 놓기 → Commit changes</div>
+<div><b>4. Vercel 연결</b>vercel.com → Add New → Project → 저장소 Import → Framework는 Other → Deploy</div>
+</div>
+<div class="g2">
+<div class="box"><h3>수정할 때 (업데이트 배포)</h3>
+<ol class="step">
+<li><b>AI에게 수정 요청</b>바뀐 전체 코드를 받기</li>
+<li><b>GitHub에서 파일 열기</b>index.html → 연필 아이콘 → 전체 지우고 붙여 넣기 (또는 같은 이름으로 다시 업로드)</li>
+<li><b>Commit changes</b>메시지에 "정답 효과 추가"처럼 무엇을 바꿨는지</li>
+<li><b>1분 기다리기</b>Vercel이 자동 재배포. 같은 주소에서 새로고침</li>
+</ol></div>
+<div class="box"><h3>학생에게 배포하기</h3>
+<ul class="ck">
+<li>Vercel 프로젝트 Settings → Domains에서 주소를 기억하기 쉽게 변경 (예: <code>dg-sci-quiz.vercel.app</code>)</li>
+<li>주소를 QR 코드로 만들어 TV에 띄우기 (크롬 주소창 공유 메뉴 → QR 코드 만들기)</li>
+<li>구글 클래스룸·패들렛 게시물에 링크 고정</li>
+<li>교사용 화면(teacher.html) 주소는 학생에게 공유하지 않기</li>
+</ul></div>
+</div>
+<h3 style="margin-top:30px">막혔을 때 해결표</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead>
+<tbody>
+<tr><td>배포 주소가 404</td><td>파일 이름이 index.html이 아님, 폴더 안에 들어 있음</td><td>저장소 첫 화면에 index.html이 바로 보이게 다시 올리기</td></tr>
+<tr><td>화면이 하얗게 나옴</td><td>코드 일부가 생략되었거나 오류</td><td>F12 → Console 오류를 복사해 AI에게 "원인과 수정한 전체 코드"</td></tr>
+<tr><td>한글이 깨짐</td><td>파일 인코딩 문제</td><td>메모장 '다른 이름으로 저장' → 인코딩 UTF-8</td></tr>
+<tr><td>고쳤는데 예전 화면</td><td>재배포 중이거나 브라우저 캐시</td><td>1분 뒤 Ctrl+Shift+R (강력 새로고침)</td></tr>
+<tr><td>학생 화면이 안 따라옴</td><td>Firebase 설정값·DB 규칙 문제</td><td>firebaseConfig의 databaseURL 확인, 규칙의 읽기·쓰기 허용 확인</td></tr>
+<tr><td>AI 답변이 중간에 끊김</td><td>코드가 너무 김</td><td>"이어서 계속" 또는 "파일별로 나눠서 하나씩 줘"</td></tr>
+</tbody></table></div>
+<label class="done"><input type="checkbox" id="d5" data-done> 5장 완료: 내 앱의 vercel.app 주소가 생겼다</label>
+</div></section>
+
+<style>
+.mock{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#f4f6fb;color:#141821;box-shadow:0 14px 40px rgba(20,24,33,.12)}
+.mock .bar{display:flex;gap:6px;align-items:center;padding:9px 14px;background:#e6e9f2;font-size:12.5px;color:#5b6478}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#ff6058;display:inline-block}.mock .bar i+i{background:#ffbd2e}.mock .bar i+i+i{background:#28c840}
+.mock .bar span{margin-left:8px;background:#fff;border-radius:6px;padding:2px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px}
+@media(max-width:700px){.dash{grid-template-columns:minmax(0,1fr)}}
+.dc2{background:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5}
+.dc2 small{display:block;color:#5b6478;font-weight:700;font-size:12.5px;margin-bottom:4px}
+.dc2 .t{font-size:34px;font-weight:800;line-height:1.1}
+.dc2.wide{grid-column:span 2}@media(max-width:700px){.dc2.wide{grid-column:auto}}
+.bars7{display:flex;gap:6px;align-items:flex-end;height:70px;margin-top:6px}.bars7 i{flex:1;background:#2448d8;border-radius:5px 5px 0 0}.bars7 i:last-child{background:#ffd43b}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:16px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.pane{background:#fff;border-radius:14px;padding:14px 16px;font-size:14px}
+.pane h4{margin:0 0 8px;font-size:15px}
+.rb{width:100%;border-collapse:collapse;font-size:13px}.rb th,.rb td{border:1px solid #dfe3ee;padding:6px 8px;text-align:left;vertical-align:top}.rb th{background:#eef2ff}
+.ans{border:2px solid #dfe3ee;border-radius:10px;padding:10px;min-height:96px;font-size:13.5px;line-height:1.6;background:#fcfcff}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:700;margin:2px 4px 2px 0}
+.fbk{background:#fff;border-radius:14px;padding:16px;font-size:14px;line-height:1.6}
+.fbk .row2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.fbk b.k2{display:block;margin-top:8px;font-size:13px;color:#5b6478}
+.btnm{display:inline-block;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;margin:10px 6px 0 0}
+.page{background:#fff;width:min(100%,300px);aspect-ratio:1/1.414;margin:0 auto;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:18px;font-size:10px;line-height:1.5;color:#141821}
+.page h5{margin:0 0 6px;font-size:12px;text-align:center}
+.page table{width:100%;border-collapse:collapse;font-size:9px;margin:6px 0}.page td,.page th{border:1px solid #999;padding:3px}
+.flow2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:12px 0}
+.flow2 div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 8px;font-weight:700;font-size:14.5px}
+.flow2 div small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
+.flow2 .key{border-color:var(--yel);background:light-dark(#fffbe6,#2a2610)}
+.flow2 span{color:var(--blue);font-weight:800;font-size:20px}
+@media(max-width:800px){.flow2{grid-template-columns:minmax(0,1fr)}.flow2 span{transform:rotate(90deg)}}
+.adv{display:inline-block;background:var(--deep);color:#fff;border-radius:6px;padding:2px 10px;font-size:13px;font-weight:800;margin-left:8px;vertical-align:middle}
+</style>
+
+<!-- 6장 -->
+<section class="s" id="study"><div class="w">
+<div class="chap">6장 <span class="adv">심화</span></div>
+<h2>학교 정보·날씨·기록 저장이 있는 교과 학습 앱</h2>
+<p class="lead">학생이 매일 여는 학습 앱의 첫 화면에 <mark>오늘 날씨, 급식, 학사일정</mark>을 띄우고, 학습 결과를 날짜별로 저장해 성장 그래프로 보여 줍니다. 바깥 데이터를 가져오는 방법(API)과 기록을 남기는 방법을 함께 배웁니다.</p>
+<div class="mock" aria-label="학습 앱 대시보드 예시 화면">
+<div class="bar"><i></i><i></i><i></i><span>my-science-study.vercel.app</span></div>
+<div class="dash">
+<div class="dc2"><small>오늘 날씨 · 학교 위치</small><div class="t">3°</div>맑음 · 최고 6° / 최저 −4°<div style="font-size:11.5px;color:#5b6478;margin-top:6px">Weather data by Open-Meteo.com</div></div>
+<div class="dc2"><small>오늘 급식</small>현미밥 · 미역국<br>닭갈비 · 배추김치<br>귤<div style="font-size:11.5px;color:#5b6478;margin-top:6px">알레르기: 대두, 밀, 닭고기</div></div>
+<div class="dc2"><small>이번 주 학사일정</small>12.26 (금) 2학기 기말 성적 확인<br>12.31 (수) 겨울방학식</div>
+<div class="dc2 wide"><small>내 학습 기록 · 최근 7일 확인 퀴즈 점수</small><div class="bars7"><i style="height:40%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:65%"></i><i style="height:85%"></i><i style="height:90%"></i></div></div>
+<div class="dc2" style="background:#2448d8;color:#fff"><small style="color:#c9d2ff">연속 학습</small><div class="t">5일</div>오늘의 학습: 원소와 원자 →</div>
+</div></div>
+<p class="small">예시 화면입니다. 날씨·급식·일정 숫자는 가짜 값입니다.</p>
+
+<h3 style="margin-top:30px">세 가지 연결, 난이도가 다릅니다</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>기능</th><th>무엇을 쓰나</th><th>준비</th><th>난이도</th></tr></thead>
+<tbody>
+<tr><td>오늘 날씨</td><td>Open-Meteo 날씨 API</td><td>준비 없음. API 키·가입 필요 없음. 화면에 출처 표기(CC BY 4.0)</td><td>쉬움</td></tr>
+<tr><td>학교 정보·급식·학사일정</td><td>나이스 교육정보 개방 포털 API</td><td>open.neis.go.kr 로그인 → 마이페이지 → 인증키 발급(무료). 경기도교육청 코드는 J10</td><td>보통</td></tr>
+<tr><td>학습 기록 (내 기기)</td><td>브라우저 저장(localStorage)</td><td>준비 없음. 같은 기기·같은 브라우저에서만 유지</td><td>쉬움</td></tr>
+<tr><td>학습 기록 (교사가 모아 보기)</td><td>Firebase Realtime Database</td><td>2장 Firebase 준비 4단계</td><td>보통</td></tr>
+</tbody></table></div>
+
+<div class="g2" style="margin-top:22px">
+<div class="box"><h3>인증키는 어디에 둘까?</h3><p>나이스 인증키를 웹페이지 코드에 그대로 넣으면 누구나 볼 수 있습니다. 그래서 <b>Vercel 서버 함수</b>를 하나 만들어 키를 숨깁니다. 같은 방법이 8장 AI 피드백에서도 다시 쓰입니다.</p>
+<ol class="step">
+<li><b>Vercel 프로젝트 → Settings → Environment Variables</b>Key에 <code>NEIS_KEY</code>, Value에 인증키 → Save</li>
+<li><b>Deployments에서 Redeploy</b>환경변수는 다시 배포해야 적용됩니다.</li>
+<li><b>저장소에 api 폴더</b>AI가 만든 <code>api/neis.js</code>를 <code>index.html</code>과 함께 올립니다.</li>
+</ol></div>
+<div class="box"><h3>꼭 지킬 것</h3><ul class="ck">
+<li>학생 기기 위치(GPS)는 요청하지 않기. 날씨는 학교 좌표로 고정</li>
+<li>학교 좌표는 지도 앱에서 학교를 길게 눌러 위도·경도 확인</li>
+<li>학습 기록에 이름·학번 저장하지 않기</li>
+<li>날씨 화면에 "Weather data by Open-Meteo.com" 출처 표시</li>
+<li>나이스 키가 없을 때는 샘플 데이터로 보이게 해서 연수 중에도 실습 가능하게</li>
+</ul></div>
+</div>
+
+<div class="pw" style="margin-top:20px"><div class="lab"><span>6장 프롬프트 · 학교 정보·날씨·기록이 있는 학습 앱</span><button class="cp" type="button">복사</button></div><pre class="p">[역할] 너는 학교 수업용 웹앱을 만드는 개발자이자 UI 디자이너야.
+[목표] 중2 과학 '물질의 구성' 학생용 학습 앱을 만들어 줘. 첫 화면은 학생이 매일 여는 대시보드야.
+
+[대시보드 카드]
+1. 오늘 날씨: Open-Meteo API(키 없음)로 학교 좌표(위도 ○○.○○, 경도 ○○○.○○)의 현재 기온, 날씨 상태(한글), 최고·최저 기온. 카드 아래에 "Weather data by Open-Meteo.com" 출처 표기
+2. 오늘 급식·이번 주 학사일정: 나이스 교육정보 개방 포털 API(급식식단정보, 학사일정). 시도교육청코드 J10(경기도교육청), 학교 이름 '○○중학교'로 학교기본정보를 먼저 조회해 학교코드를 자동으로 찾아 줘. 알레르기 번호는 이름으로 바꿔 표시
+3. 오늘의 학습: 개념 카드 3장(넘기기) → 확인 퀴즈 5문항(즉시 피드백, 해설)
+4. 내 학습 기록: 최근 7일 퀴즈 점수 막대그래프, 연속 학습일, 자주 틀린 개념 TOP 3
+
+[기록 저장]
+- localStorage에 날짜별 점수, 틀린 문항, 연속 학습일 저장. 이름·학번은 저장하지 않음
+- [기록 초기화] 버튼(확인 창 후 삭제), [기록 내보내기] 버튼(JSON 파일)
+
+[나이스 인증키]
+- 키를 웹페이지 코드에 넣지 말고 Vercel 서버 함수 api/neis.js에서 환경변수 NEIS_KEY로 나이스를 호출하고, 결과만 웹페이지에 전달해 줘
+- 키가 설정되지 않았거나 오류가 나면 샘플 데이터를 보여 주고 '샘플 데이터' 표시
+
+[주의] 학생 기기 위치(GPS)는 요청하지 마. 날씨는 학교 좌표 고정
+
+[디자인] 밝은 학습 앱, 주색 #2448D8 · 배경 #F5F7FF · 강조 #FFD43B, Pretendard(CDN), 카드 모서리 16px, 휴대폰에서도 카드가 한 줄로 쌓이게
+
+[순서] 먼저 Vercel 환경변수 설정 방법을 알려 주고, index.html과 api/neis.js 전체 코드를 생략 없이 준 다음, 저장소 폴더 구조를 그림으로 보여 줘.</pre></div>
+<div class="note">처음에는 <b>날씨 + 내 기기 기록</b>만으로 만들어 보고, 잘 되면 나이스 급식·일정을 추가하세요. 부록의 프롬프트 체이닝 방식입니다.</div>
+<label class="done"><input type="checkbox" id="d7" data-done> 6장 완료: 학습 앱에 날씨와 학습 기록이 뜬다</label>
+</div></section>
+
+<!-- 7장 -->
+<section class="s alt" id="exam"><div class="w">
+<div class="chap">7장 <span class="adv">심화</span></div>
+<h2>서·논술형 문항과 채점 기준을 넣고 답안을 받는 시험 앱</h2>
+<p class="lead">교사가 서·논술형 문항과 <mark>채점 기준표</mark>를 입력하면, 학생은 번호로 입장해 답안을 쓰고, 교사 화면에 답안이 모입니다. 모은 답안은 8장에서 AI 피드백 초안을 만드는 데 씁니다.</p>
+<div class="mock" aria-label="시험 앱 예시 화면">
+<div class="bar"><i></i><i></i><i></i><span>my-essay-exam.vercel.app</span></div>
+<div class="two">
+<div class="pane"><h4>교사 · 출제와 채점 기준</h4>
+<div style="font-size:13.5px;margin-bottom:8px"><b>문항 1</b> (10점) 겨울철 유리창 안쪽에 물방울이 맺히는 까닭을 분자 운동과 상태 변화로 설명하시오.</div>
+<table class="rb"><tr><th>평가 요소</th><th>상</th><th>중</th><th>하</th></tr>
+<tr><td>상태 변화 이름</td><td>액화를 정확히 제시 (3)</td><td>상태 변화만 언급 (2)</td><td>오개념 (0)</td></tr>
+<tr><td>분자 운동</td><td>운동이 둔해져 가까워짐 (4)</td><td>일부만 설명 (2)</td><td>없음 (0)</td></tr>
+<tr><td>온도 조건</td><td>차가운 유리와 따뜻한 수증기 대비 (3)</td><td>온도만 언급 (1)</td><td>없음 (0)</td></tr>
+</table></div>
+<div class="pane"><h4>학생 · 07번 응시 중</h4>
+<div style="display:flex;justify-content:space-between;font-size:12.5px;color:#5b6478;margin-bottom:6px"><span>문항 1 / 3</span><span style="color:#d23b3b;font-weight:700">남은 시간 18:42</span></div>
+<div class="ans">방 안의 따뜻한 수증기가 차가운 유리창에 닿으면 온도가 낮아져서 기체에서 액체로 변한다. 이것을 액화라고 한다.</div>
+<div style="display:flex;justify-content:space-between;font-size:12.5px;color:#5b6478;margin-top:6px"><span>62자 / 최소 80자</span><span style="color:#0f8a5f">자동 저장됨 · 10초 전</span></div>
+<span class="btnm" style="background:#2448d8;color:#fff">다음 문항</span></div>
+</div></div>
+<p class="small">예시 화면입니다. 채점 기준표는 연수용 예시로, 실제 평가에는 학교 평가계획에 맞게 작성하세요.</p>
+
+<h3 style="margin-top:30px">화면 세 개, 역할이 다릅니다</h3>
+<div class="g3">
+<div class="box"><h3>교사 출제 화면</h3><ul class="ck"><li>시험 제목·시간, 문항 추가</li><li>문항별 배점, 글자 수 범위</li><li>채점 기준표(평가 요소 × 상·중·하)</li><li>모범 답안</li><li>[시험 시작]으로 응시 열기</li></ul></div>
+<div class="box"><h3>학생 응시 화면</h3><ul class="ck"><li>시험 코드 + 번호로 입장 (이름 칸 없음)</li><li>글자 수 표시, 10초마다 자동 저장</li><li>남은 시간, 종료 1분 전 알림</li><li>제출 전 확인, 제출 후 수정 불가</li></ul></div>
+<div class="box"><h3>교사 답안 모음 화면</h3><ul class="ck"><li>제출 현황 (미응시·작성 중·제출)</li><li>번호별 / 문항별 답안 보기</li><li>평가 요소별 점수 입력과 메모</li><li>CSV·JSON 내려받기 (8장용)</li><li>[시험 데이터 삭제]</li></ul></div>
+</div>
+
+<div class="note warn" style="margin-top:20px"><b>시험 운영 주의</b><br>· <b>채점 기준표와 모범 답안은 Firebase에 올리지 않습니다.</b> 교사 기기에만 저장하고 파일로 내려받아 보관합니다. 학생 화면으로 가는 데이터에는 문항만 넣습니다.<br>· 학생 답안은 평가 자료이자 개인정보입니다. 번호만 쓰고, 평가가 끝나면 데이터를 지웁니다.<br>· 다른 탭으로 이동한 횟수를 기록할 수는 있지만 부정행위를 완전히 막지는 못합니다. 참고용으로만 쓰세요.<br>· 실제 성적에 반영할 때는 학교 학업성적관리규정과 평가계획을 따릅니다.</div>
+
+<div class="pw"><div class="lab"><span>7장 프롬프트 · 서·논술형 시험 앱</span><button class="cp" type="button">복사</button></div><pre class="p">[역할] 너는 학교 평가용 웹앱을 만드는 개발자야. 개인정보와 시험 보안을 꼼꼼히 챙겨 줘.
+[목표] 교사가 서·논술형 문항과 채점 기준표를 입력하고, 학생이 번호로 입장해 답안을 제출하는 시험 앱을 만들어 줘.
+[파일] index.html(교사/학생 선택), teacher.html(출제·답안 모음·채점), exam.html(학생 응시), firebase.js
+
+[교사 출제]
+- 시험 제목, 시험 시간(분), 문항 추가·삭제·순서 변경
+- 문항마다: 문항 내용, 배점, 최소·최대 글자 수, 채점 기준표(평가 요소 여러 개 × 상·중·하 기준 설명과 점수), 모범 답안
+- 채점 기준표와 모범 답안은 Firebase에 올리지 말고 교사 브라우저(localStorage)에만 저장하고, [기준표 내려받기·불러오기](JSON) 버튼 제공
+- 저장하면 6자리 시험 코드 생성, [시험 시작]·[시험 종료] 버튼
+
+[학생 응시]
+- 시험 코드 + 번호(1~40)로 입장. 이름 입력칸은 만들지 마
+- 교사가 [시험 시작]을 누르면 문항이 열림. 문항과 배점, 글자 수 범위만 보임
+- 답안 입력칸, 글자 수 표시, 10초마다 자동 임시 저장(끊기거나 새로고침해도 복구), 남은 시간, 종료 1분 전 알림
+- [제출] 전에 미작성 문항 경고, 제출 후 수정 불가, 시간이 끝나면 자동 제출
+- 다른 탭으로 이동한 횟수를 기록해 교사 화면에 '참고' 표시
+
+[교사 답안 모음·채점]
+- 번호 타일로 제출 현황(미응시·작성 중·제출) 실시간 표시
+- 번호별 보기 / 문항별 모아 보기 전환
+- 답안 옆에 채점 기준표를 띄우고 평가 요소별 수준을 눌러 점수 입력, 교사 메모
+- [CSV 내려받기](번호, 문항, 답안, 요소별 점수, 총점), [JSON 내려받기](8장 AI 피드백용: 문항, 채점 기준표, 번호, 답안)
+- [시험 데이터 삭제] 버튼(확인 창)
+
+[기술] Firebase Realtime Database(CDN 모듈 SDK), 빌드 없이 Vercel 정적 배포. 경로 exams/{코드}/meta(제목, 상태, 종료 시각), exams/{코드}/questions(문항·배점·글자 수만), exams/{코드}/answers/{번호}/{문항}(답안, 저장 시각, 제출 여부, 탭 이동 수)
+[설정값] (2장에서 복사한 firebaseConfig 붙여 넣기)
+[디자인] 차분하고 집중되는 시험 화면, 흰 배경, 주색 #1A2F8F, 큰 글씨(답안 17px), 태블릿·크롬북 가로 화면 기준
+
+[순서] 먼저 Firebase 데이터베이스 규칙을 알려 주고, 파일별 전체 코드를 생략 없이 준 다음, 교사 1명·학생 2명 역할로 미리 시험해 보는 순서를 알려 줘.</pre></div>
+<label class="done"><input type="checkbox" id="d8" data-done> 7장 완료: 학생 답안이 교사 화면에 모인다</label>
+</div></section>
+
+<!-- 8장 -->
+<section class="s" id="feedback"><div class="w">
+<div class="chap">8장 <span class="adv">심화</span></div>
+<h2>채점 기준에 맞춘 AI 피드백, 한글 문서로 정리하기</h2>
+<p class="lead">7장에서 모은 답안과 채점 기준표로 AI가 <mark>피드백 초안</mark>을 만들고, 교사가 검토·수정한 뒤 학생별 피드백지와 반 결과표를 문서로 정리합니다.</p>
+<div class="note warn"><b>먼저 원칙</b> · AI가 만든 점수와 피드백은 <b>초안</b>입니다. 최종 채점과 피드백은 교사가 확인하고 결정합니다. · AI에 보내는 답안에는 <b>이름 없이 번호만</b> 넣습니다. · 학교·교육청의 AI 활용 지침이 있다면 먼저 확인합니다.</div>
+
+<div class="vh"><span>방식 A</span><div><b>답안을 내려받아 AI 채팅에 붙여 넣기 (기본)</b><small>API 키 설정 없음 · 가장 쉽고 안전 · 오늘 바로 가능</small></div></div>
+<div class="flow2">
+<div>7장 교사 화면<small>[JSON·CSV 내려받기]</small></div><span>→</span>
+<div class="key">AI 채팅<small>채점 기준표 + 번호별 답안</small></div><span>→</span>
+<div>결과 표 복사<small>점수·근거·피드백</small></div><span>→</span>
+<div>앱에 붙여 넣기<small>교사 검토 → 문서</small></div>
+</div>
+<div class="pw"><div class="lab"><span>방식 A 프롬프트 · AI 채팅용 채점 보조</span><button class="cp" type="button">복사</button></div><pre class="p">너는 중학교 ○○ 교사의 채점 보조자야. 아래 [채점 기준표]에 따라 [학생 답안]을 평가해 줘.
+
+[규칙]
+1. 평가 요소마다 수준(상/중/하)과 점수를 정하고, 그렇게 판단한 근거가 된 학생 문장을 그대로 짧게 인용해
+2. 채점 기준표에 없는 내용으로 감점하거나 가산하지 마
+3. 판단이 애매하거나 기준에 딱 맞지 않으면 '교사 확인 필요'로 표시하고 이유를 한 줄로
+4. 피드백은 학생에게 바로 줄 수 있게 존댓말 3문장: 잘한 점 1, 보완할 점 1, 다음에 해 볼 것 1
+5. 결과는 표 하나로: 번호 | 요소별 수준·점수 | 총점 | 근거 인용 | 피드백 | 교사 확인 필요
+6. 표 아래에 반 전체에서 자주 보인 오개념 3가지를 정리해
+
+[문항]
+(문항 내용과 배점)
+
+[채점 기준표]
+(평가 요소 × 상·중·하 기준과 점수)
+
+[학생 답안]  ※ 이름 없이 번호만
+01: (답안)
+02: (답안)</pre></div>
+
+<div class="vh v2"><span>방식 B</span><div><b>앱 안에서 버튼으로 AI 초안 만들기 (심화)</b><small>Vercel 서버 함수에 API 키 숨기기 · 교사 화면 전용</small></div></div>
+<div class="flow2">
+<div>교사 화면<small>[AI 초안 생성]</small></div><span>→</span>
+<div class="key">api/feedback.js<small>Vercel 서버 함수 · 키는 환경변수</small></div><span>→</span>
+<div>AI API<small>예: Gemini</small></div><span>→</span>
+<div>교사 검토<small>승인 · 수정 · 다시 생성</small></div>
+</div>
+<div class="g2">
+<div class="fbk" style="border:1px solid var(--line)">
+<div class="row2"><b>07번 · 문항 1</b><span class="chip" style="background:#fff3d6;color:#8a5a00">교사 확인 필요</span></div>
+<span class="chip" style="background:#e6f7ef;color:#0f6b4a">상태 변화 상 3</span><span class="chip" style="background:#fdf1e6;color:#9a4a0a">분자 운동 하 0</span><span class="chip" style="background:#eef2ff;color:#1a2f8f">온도 조건 상 3</span>
+<b class="k2">근거</b>"온도가 낮아져서 기체에서 액체로 변한다. 이것을 액화라고 한다."
+<b class="k2">피드백 초안</b>액화라는 상태 변화를 정확히 썼어요. 분자 운동이 어떻게 달라지는지 덧붙이면 더 완전한 설명이 됩니다. 다음에는 '분자 사이 거리'라는 말을 넣어 설명해 보세요.
+<b class="k2">확인 이유</b>분자 운동 설명이 없어 '하'로 보았으나 학교 기준에 따라 '중' 가능
+<div><span class="btnm" style="background:#0f8a5f;color:#fff">승인</span><span class="btnm" style="background:#eef2ff;color:#1a2f8f">수정</span><span class="btnm" style="background:#eef2ff;color:#1a2f8f">다시 생성</span></div>
+<p class="small" style="margin:8px 0 0">예시 화면</p></div>
+<div class="box"><h3>Gemini API를 쓸 때 꼭 알아 둘 약관</h3><ul class="ck">
+<li><b>18세 미만이 쓰는 앱에는 연결 금지.</b> 그래서 AI 호출은 교사 화면에서만, 학생 화면에는 절대 넣지 않습니다.</li>
+<li><b>무료 등급은 개인정보 입력 금지.</b> 무료 등급에서 보낸 내용은 구글 서비스 개선에 쓰이고 사람이 검토할 수도 있습니다. 번호만, 이름·학번은 빼고 보냅니다.</li>
+<li>키는 Google AI Studio에서 발급해 Vercel 환경변수 <code>GEMINI_API_KEY</code>에 넣습니다. 6장의 나이스 키와 같은 방법입니다.</li>
+<li>교사 화면은 PIN으로 열리게 하고, 주소를 학생에게 알리지 않습니다.</li>
+</ul></div>
+</div>
+<div class="pw" style="margin-top:18px"><div class="lab"><span>방식 B 프롬프트 · 앱 안 AI 피드백 초안</span><button class="cp" type="button">복사</button></div><pre class="p">[목표] 7장에서 만든 시험 앱의 teacher.html에 'AI 피드백 초안' 기능을 추가해 줘. 교사만 쓰는 기능이야.
+[구조]
+- Vercel 서버 함수 api/feedback.js를 만들고, AI API 키는 환경변수 GEMINI_API_KEY에서만 읽어. 웹페이지 코드에는 키를 절대 넣지 마
+- 교사 화면에서 [AI 초안 생성]을 누르면 문항, 채점 기준표, 번호, 답안만 서버 함수로 보내. 이름·학번은 보내지 마
+- 학생 화면(exam.html)에서는 서버 함수를 호출하지 않게 하고, 서버 함수는 교사 PIN을 확인한 요청만 처리
+[AI 지시]
+- 평가 요소별 수준(상/중/하)·점수, 근거가 된 학생 문장 인용, 피드백 3문장(잘한 점·보완할 점·다음에 해 볼 것), 애매하면 needsReview=true와 이유
+- 채점 기준표에 없는 내용으로 점수를 바꾸지 말 것
+- 응답은 JSON 형식으로만: {scores:[{요소, 수준, 점수, 근거}], total, feedback, needsReview, reason}
+[교사 검토 화면]
+- 번호별 카드: 요소별 점수 칩, 근거, 피드백 초안, '교사 확인 필요' 표시
+- [승인] [수정](점수·문장 직접 고치기) [다시 생성] 버튼. 승인한 것만 최종 결과로 저장
+- 한 번에 여러 명 생성 시 2초 간격으로 순서대로 요청하고 진행률 표시, 실패하면 다시 시도 버튼
+[순서] Google AI Studio에서 키 발급 → Vercel 환경변수 설정 → 다시 배포 순서를 먼저 알려 주고, api/feedback.js와 바뀐 teacher.html 전체 코드를 줘.</pre></div>
+
+<h3 style="margin-top:32px">결과를 한글 문서로 정리하기</h3>
+<div class="g2" style="align-items:center">
+<div>
+<p>웹앱에서 .hwp 파일을 직접 만드는 것은 어렵습니다. 대신 <b>Word 파일(.docx)로 만든 뒤 한글에서 열어 저장</b>하는 방법이 가장 안정적입니다.</p>
+<ol class="step">
+<li><b>앱에서 [문서 내려받기]</b>학생별 피드백지와 반 결과표가 .docx로 저장됩니다.</li>
+<li><b>한글에서 열기</b>한글(한컴오피스)에서 .docx 파일을 엽니다.</li>
+<li><b>다른 이름으로 저장</b>파일 형식을 HWP 또는 HWPX로 골라 저장합니다. 표가 어긋나면 표 너비만 조정하면 됩니다.</li>
+</ol>
+<p class="small">간단히 할 때는 앱의 결과 표를 [표 복사]로 복사해 한글 문서에 바로 붙여 넣어도 됩니다.</p>
+</div>
+<div class="page" aria-label="학생별 피드백지 예시">
+<h5>2학기 과학 서·논술형 평가 피드백</h5>
+<div>2학년 ○반 · 07번 · 문항 1 (10점)</div>
+<table><tr><th>평가 요소</th><th>수준</th><th>점수</th></tr><tr><td>상태 변화 이름</td><td>상</td><td>3</td></tr><tr><td>분자 운동</td><td>중</td><td>2</td></tr><tr><td>온도 조건</td><td>상</td><td>3</td></tr><tr><td colspan="2">총점</td><td>8</td></tr></table>
+<div><b>피드백</b> 액화라는 상태 변화를 정확히 썼어요. 분자 사이 거리가 어떻게 달라지는지 덧붙이면 더 완전한 설명이 됩니다.</div>
+<div style="text-align:right;margin-top:10px">지도교사 ○○○ (인)</div>
+</div>
+</div>
+<div class="pw" style="margin-top:18px"><div class="lab"><span>한글 문서 정리 프롬프트</span><button class="cp" type="button">복사</button></div><pre class="p">지금 시험 앱의 교사 화면에 '문서로 정리' 기능을 추가해 줘.
+1. 승인된 결과만 사용해서 두 가지 문서를 만들어 줘
+ - 학생별 피드백지: A4 한 장에 한 명. 시험명, 학년·반, 번호, 문항별 요소 점수표, 총점, 피드백, 아래에 '지도교사 ____ (인)'. 학생마다 쪽 나누기
+ - 반 결과표: 번호 × 문항 점수 표, 문항별 평균, 평가 요소별 평균, 자주 보인 오개념 3가지
+2. docx 라이브러리(CDN)로 .docx 파일을 만들어 [피드백지 내려받기] [결과표 내려받기] 버튼으로 저장
+3. 글꼴은 한글에서 잘 열리는 '맑은 고딕', 본문 11pt, 표는 테두리 있는 기본 표
+4. [표 복사] 버튼: 반 결과표를 HTML 표로 클립보드에 복사해 한글에 바로 붙여 넣을 수 있게
+5. 이름은 넣지 말고 번호만. 내려받은 파일을 한글에서 열어 HWP로 저장하는 방법을 화면에 짧게 안내
+바뀐 부분을 먼저 알려 주고 전체 코드를 줘.</pre></div>
+<label class="done"><input type="checkbox" id="d9" data-done> 8장 완료: AI 피드백 초안을 검토해 문서로 정리했다</label>
+</div></section>
+
+<style>
+.tq{display:grid;gap:18px}
+.tc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+@media(max-width:860px){.tc{grid-template-columns:1fr}}
+.tc .l{background:var(--deep);color:#fff;padding:22px 24px}
+.tc .l .n{font-size:40px;font-weight:800;color:var(--yel);line-height:1}
+.tc .l h3{font-size:22px;margin:8px 0 4px}
+.tc .l .en{font-size:14px;color:#c4ceff;margin-bottom:12px}
+.tc .l p{font-size:15px;color:#e8ecff;margin:0 0 10px}
+.tc .l .ex{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;font-size:14px;color:#fff}
+.tc .r{padding:18px 20px}
+.tc .r .pw{margin:0}
+</style>
+<!-- 부록 -->
+<section class="s alt" id="tips"><div class="w">
+<div class="chap">부록</div>
+<h2>더 좋은 결과를 얻는 고급 프롬프트 기법 5가지</h2>
+<p class="lead">같은 AI라도 묻는 방식에 따라 결과가 달라집니다. 왼쪽은 기법의 뜻과 일상 예시, 오른쪽은 오늘 연수에 바로 쓰는 웹앱 제작용 예시입니다.</p>
+<div class="tq">
+<div class="tc"><div class="l"><div class="n">1</div><h3>역질문하기</h3><div class="en">Reverse Prompting</div><p>AI가 필요한 정보를 먼저 질문하도록 만드는 기법. 내가 미처 생각하지 못한 조건까지 파악하게 됩니다.</p><div class="ex">예: 제주도 여행 계획을 짜 줘. 단, 충분한 정보를 얻을 때까지 나에게 한 번에 하나씩 질문한 후 최종 계획을 작성해 줘.</div></div>
+<div class="r"><div class="pw"><div class="lab"><span>웹앱 제작에 적용</span><button class="cp" type="button">복사</button></div><pre class="p">우리 반 수업에 쓸 단원 퀴즈 웹앱을 만들고 싶어.
+바로 코드를 짜지 말고, 좋은 앱을 만드는 데 필요한 정보(학년, 단원, 학생 기기, 수업 시간, 문항 유형, 디자인 취향 등)를 나에게 한 번에 하나씩 질문해 줘.
+정보가 충분해지면 기능 목록과 화면 구성을 정리해 확인받은 뒤 전체 코드를 작성해 줘.</pre></div></div></div>
+
+<div class="tc"><div class="l"><div class="n">2</div><h3>퓨샷 프롬프팅</h3><div class="en">Few-shot Prompting</div><p>원하는 답변의 예시를 여러 개 제공해 AI가 형식, 문체, 패턴을 파악하도록 유도하는 기법.</p><div class="ex">예: 내가 작성한 게시물 3개를 참고해서 글의 구조와 말투를 분석하고, 동일한 스타일로 새로운 게시물을 작성해 줘.</div></div>
+<div class="r"><div class="pw"><div class="lab"><span>문항 생성에 적용</span><button class="cp" type="button">복사</button></div><pre class="p">아래는 내가 직접 만든 문항 3개야. 문항 길이, 보기 구성(매력적인 오답 포함), 해설 말투, JSON 형식을 분석해서 똑같은 스타일로 '광합성' 단원 문항 10개를 만들어 줘.
+
+{"type":"mc","q":"세포에서 에너지를 만드는 곳은?","options":["핵","미토콘드리아","세포막","액포"],"answer":1,"exp":"미토콘드리아는 양분을 분해해 생명 활동에 필요한 에너지를 얻는 곳이에요."}
+{"type":"ox","q":"식물 세포에는 세포벽이 있다.","answer":true,"exp":"세포벽은 식물 세포의 모양을 단단하게 유지해 줘요."}
+{"type":"short","q":"생물체를 구성하는 기본 단위는?","answer":"세포","exp":"모든 생물은 하나 이상의 세포로 이루어져 있어요."}</pre></div></div></div>
+
+<div class="tc"><div class="l"><div class="n">3</div><h3>스텝백 기법</h3><div class="en">Step-Back Prompting</div><p>문제의 해결책을 바로 요구하지 않고, 먼저 근본적인 원리와 핵심 개념을 정리하도록 하는 기법.</p><div class="ex">예: 해결책을 제시하기 전에 이 문제의 핵심 개념과 일반적인 원리를 정리하고, 이를 바탕으로 해결 방안을 제안해 줘.</div></div>
+<div class="r"><div class="pw"><div class="lab"><span>게임 설계에 적용</span><button class="cp" type="button">복사</button></div><pre class="p">방탈출 게임 코드를 짜기 전에 한 걸음 물러서서 정리해 줘.
+1. 학생이 몰입하는 교육용 게임의 핵심 원리(난이도 곡선, 즉각적 피드백, 힌트 구조, 성취감)를 먼저 설명하고
+2. 그 원리를 '중3 인권과 헌법' 방탈출에 어떻게 적용할지 설계안으로 제시한 다음
+3. 내가 확인하면 코드를 작성해 줘.</pre></div></div></div>
+
+<div class="tc"><div class="l"><div class="n">4</div><h3>사고의 나무</h3><div class="en">Tree of Thoughts, ToT</div><p>하나의 해결 경로에 의존하지 않고 여러 경로를 탐색하고 비교해 가장 타당한 방법을 선택하는 기법.</p><div class="ex">예: 서로 다른 해결 방안 3가지를 도출하고, 각각의 장단점과 실현 가능성을 비교해 줘. 가능성이 높은 방안을 발전시켜 최종 해결책을 제시해 줘.</div></div>
+<div class="r"><div class="pw"><div class="lab"><span>교사·학생 화면 연결에 적용</span><button class="cp" type="button">복사</button></div><pre class="p">교사 화면이 학생 30명의 태블릿 화면을 조정하는 퀴즈 앱을 만들려고 해.
+서로 다른 구현 방법 3가지(예: BroadcastChannel, Firebase Realtime Database, Supabase Realtime)를 제시하고,
+각각의 장단점, 난이도, 비용, 학교 와이파이 환경에서의 안정성, 개인정보 측면을 표로 비교해 줘.
+코딩을 잘 모르는 교사에게 가장 적합한 방법을 골라 이유를 설명하고, 그 방법으로 발전시켜 구현해 줘.</pre></div></div></div>
+
+<div class="tc"><div class="l"><div class="n">5</div><h3>프롬프트 체이닝</h3><div class="en">Prompt Chaining</div><p>복잡한 작업을 하나의 프롬프트로 해결하기보다 여러 단계로 분리해 이전 단계의 결과를 다음 단계에 활용하는 기법.</p><div class="ex">예: ① 초안 작성하기 → ② 비판적인 검토자의 관점에서 오류와 누락 분석하기 → ③ 검토 결과를 반영하여 최종 수정본 작성하기</div></div>
+<div class="r"><div class="pw"><div class="lab"><span>웹앱 완성에 적용 (3번 나눠 보내기)</span><button class="cp" type="button">복사</button></div><pre class="p">① 중2 과학 레이싱 퀴즈 게임의 기획서를 작성해 줘. (화면 구성, 규칙, 문항 10개, 필요한 기능 목록)
+
+② 방금 기획서를 '까다로운 중학생'과 '동료 과학 교사' 두 사람의 관점에서 비판적으로 검토해 줘. 재미없는 부분, 학습 효과가 약한 부분, 과학적 오류, 누락된 기능을 목록으로.
+
+③ 검토 결과를 모두 반영한 최종 기획으로 index.html 전체 코드를 작성해 줘.</pre></div></div></div>
+</div>
+<p class="small" style="margin-top:14px">기법 1~5의 뜻과 일상 예시는 연수 준비 자료의 내용을 정리한 것입니다.</p>
+</div></section>
+
+<style>
+#finish{background:var(--deep);color:#fff;border:0}
+#finish .lead{color:#d5dcff}
+#finish .box{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+#finish ul.ck li::before{border-color:var(--yel)}
+.pad{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px;background:var(--yel);color:#141821;text-decoration:none;border-radius:18px;padding:clamp(20px,3vw,30px);transition:transform .15s}
+.pad:hover{transform:translateY(-3px)}
+.pad small{display:block;font-weight:800;font-size:14px}
+.pad b{display:block;font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:4px 0}
+.pad em{font-style:normal;font-size:13.5px;overflow-wrap:anywhere;opacity:.8}
+.pad .pg{background:#141821;color:#fff;border-radius:12px;padding:14px 22px;font-weight:800;font-size:17px;white-space:nowrap}
+.padhow{margin-top:16px}.padhow div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;font-size:15px;color:#e3e8ff}
+.padhow b{display:block;color:var(--yel);font-size:16px;margin-bottom:4px}
+#finish .big{font-size:clamp(46px,7vw,80px);font-weight:800;color:var(--yel);line-height:1}
+footer{background:#0b1030;color:#aab4e6;font-size:13.5px;padding:20px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#141821;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;transition:transform .25s;z-index:50;pointer-events:none}
+#toast.on{transform:translate(-50%,0)}
+</style>
+<section class="s" id="finish"><div class="w">
+<div class="chap" style="color:var(--yel)">마무리</div>
+<h2>오늘의 결과물 패들렛에 공유하기</h2>
+<div class="g2" style="align-items:center">
+<div>
+<div class="big" id="fin">0 / 6</div>
+<p class="lead" style="margin-top:12px">완료한 챕터 수입니다. 진행 기록은 이 브라우저에만 저장됩니다.</p>
+</div>
+<div class="box"><h3>제출 체크리스트</h3>
+<ul class="ck">
+<li>내 앱의 <code>vercel.app</code> 주소 1개</li>
+<li>사용한 교과·단원과 앱 종류 (퀴즈 / 실시간 / 게임)</li>
+<li>가장 효과가 좋았던 프롬프트 1개</li>
+<li>다음 수업에서 학생에게 써 볼 날짜</li>
+</ul>
+<p style="color:#d5dcff;font-size:15px">아래 패들렛에 올리고 서로의 앱을 직접 실행해 보세요. 다른 교과 선생님의 아이디어가 다음 앱의 출발점이 됩니다.</p></div>
+</div>
+<a class="pad" href="https://padlet.com/parkav2017/2-s026l60kd8pgldrmch05" target="_blank" rel="noopener">
+<span class="pt"><small>결과물 공유판 · Padlet</small><b>내가 만든 웹앱 올리기</b><em>padlet.com/parkav2017/2-s026l60kd8pgldrmch05</em></span>
+<span class="pg">패들렛 열기 ↗</span>
+</a>
+<div class="g3 padhow">
+<div><b>1. 패들렛 열기</b>위 노란 버튼을 누르면 새 창에서 연수 패들렛이 열립니다.</div>
+<div><b>2. + 눌러 게시물 쓰기</b>제목: 교과·단원·앱 이름 (예: 과학 · 물질의 구성 · 우리반 골든벨)</div>
+<div><b>3. 링크와 한 줄 소개</b>vercel.app 주소를 링크로 붙이고, 가장 효과 좋았던 프롬프트 1개와 활용 계획을 적습니다.</div>
+</div>
+</div>
+</div></section>
+<footer><div class="w">덕계중학교 교사를 위한 바이브코딩 연수 2탄 · 실전편 · 1탄: <a href="https://science-vibe-workshop-100.vercel.app/" style="color:#ffd43b">science-vibe-workshop-100.vercel.app</a></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1600)};
+let store={};try{store=JSON.parse(localStorage.getItem('dgvibe2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('dgvibe2',JSON.stringify(store))}catch(e){}};
+
+/* 시간 배분 */
+const T=[['준비·복습',5],['성취기준 찾기',10],['프롬프트 생성',5],['1장 골든벨',25],['2장 화면 분리',20],['3장 게임형',25],['4장 디자인',15],['5장 배포·공유',15],['6~8장 심화(추가 차시)',60]];
+$('time').innerHTML=T.map(([a,m])=>`<div class="r"><span>${a}</span><i style="width:${m/25*100}%"></i><span>${m}분</span></div>`).join('');
+
+/* 히어로 골든벨 데모 */
+const GQ=[
+{lv:'1단계 · 기본',c:'',sub:'중2 과학',q:'더 이상 다른 물질로 분해되지 않는, 물질을 이루는 기본 성분은?',a:['원소'],show:'원소',e:'원소는 물질을 이루는 기본 성분이에요.',t:20},
+{lv:'2단계 · 심화',c:'l2',sub:'중1 수학',q:'(−2)³ + 3² 의 값은?',a:['1','+1'],show:'1',e:'(−2)³ = −8, 3² = 9 이므로 −8 + 9 = 1',t:25},
+{lv:'골든벨 문제',c:'l3',sub:'중2 과학',q:'염화 나트륨(NaCl)을 이루는 두 원소의 이름을 모두 쓰시오.',a:null,show:'나트륨, 염소',e:'NaCl은 나트륨(Na)과 염소(Cl)로 이루어져 있어요.',t:30}];
+const C=194.8;let gi=-1,surv=30,left=0,gtm=null;
+const norm=s=>s.replace(/[\s,.()]/g,'').toLowerCase();
+const gfb=h=>{$('gfb').innerHTML=h};
+const dots=()=>document.querySelectorAll('.gdots i').forEach((d,k)=>d.classList.toggle('on',k<=gi));
+const ring=(l,t)=>{$('gt').textContent=l;$('gring').style.strokeDashoffset=C*(1-l/t);$('gtmr').classList.toggle('hot',l<=5&&l>0)};
+const stop=()=>{clearInterval(gtm);gtm=null};
+const ask=i=>{gi=i;const q=GQ[i];stop();$('gstage').textContent=q.lv;$('gstage').className='stg '+q.c;$('gb').classList.toggle('gold',i===2);$('gbell').classList.remove('ring');
+ $('gq').innerHTML=`<div><small>${q.sub} · 문제 ${i+1} / ${GQ.length}</small>${q.q}</div>`;$('gf').hidden=false;$('ga').value='';$('ga').disabled=false;
+ gfb('시간 안에 답을 쓰고 보드를 드세요.');dots();left=q.t;$('gring').style.transition='none';ring(left,q.t);requestAnimationFrame(()=>{$('gring').style.transition=''});
+ try{$('ga').focus({preventScroll:true})}catch(e){}
+ gtm=setInterval(()=>{left--;ring(left,q.t);if(left<=0)judge('')},1000)};
+const confetti=()=>{const cs=['#ffc83d','#ffe9a3','#ff5d8f','#5dd3ff','#7dff9b','#fff'];for(let k=0;k<46;k++){const s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'%';s.style.background=cs[k%cs.length];s.style.animationDelay=Math.random()*.6+'s';$('gb').appendChild(s);setTimeout(()=>s.remove(),3400)}};
+const judge=v=>{if(gi<0||$('ga').disabled)return;stop();$('ga').disabled=true;$('gtmr').classList.remove('hot');const q=GQ[gi],n=norm(v);
+ const ok=q.a?q.a.some(x=>norm(x)===n):(n.includes('나트륨')&&n.includes('염소'));
+ if(ok){surv=Math.max(1,surv-(gi===2?surv-1:3+Math.floor(Math.random()*6)));$('gsurv').textContent=`생존 ${surv}명`;
+  if(gi===2){$('gq').innerHTML='<div><small>최후의 도전자</small>골든벨을 울렸습니다!</div>';$('gbell').classList.add('ring');confetti();gfb(`${q.e}<button type="button" class="gbtn" data-act="start">다시 도전</button>`)}
+  else gfb(`정답! ${q.e}<button type="button" class="gbtn" data-act="next">다음 문제</button>`)}
+ else{$('ga').classList.remove('shake');void $('ga').offsetWidth;$('ga').classList.add('shake');
+  gfb(`${v?'탈락!':'시간 종료!'} 정답은 <b style="color:#ffc83d">${q.show}</b> · ${q.e}<button type="button" class="gbtn" data-act="${gi===2?'start':'next'}">${gi===2?'다시 도전':'패자부활로 계속'}</button>`)}};
+$('gf').addEventListener('submit',e=>{e.preventDefault();judge($('ga').value)});
+$('gfb').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
+ if(b.dataset.act==='start'){surv=30;$('gsurv').textContent='생존 30명';ask(0)}else ask(gi+1)});
+
+/* 복사 */
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+ const pre=b.dataset.copy?$(b.dataset.copy):b.closest('.pw').querySelector('pre');const t=pre.textContent;
+ try{await navigator.clipboard.writeText(t);toast('복사했습니다. AI 창에 붙여 넣으세요')}
+ catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('선택됨: Ctrl+C로 복사하세요')}}));
+
+/* 크게 보기 */
+const big=v=>{document.documentElement.classList.toggle('big',v);$('bigbtn').setAttribute('aria-pressed',v);$('bigbtn').textContent=v?'기본 크기':'크게 보기'};
+big(!!store.big);$('bigbtn').addEventListener('click',()=>{store.big=!store.big;save();big(store.big)});
+
+/* 진행 체크 */
+const dones=[...document.querySelectorAll('[data-done]')];
+const prog=()=>{const n=dones.filter(d=>d.checked).length;$('progt').textContent=`${n}/${dones.length} 완료`;$('progb').style.width=n/dones.length*100+'%';$('fin').textContent=`${n} / ${dones.length}`};
+dones.forEach(d=>{d.checked=!!(store.done||{})[d.id];d.addEventListener('change',()=>{store.done=store.done||{};store.done[d.id]=d.checked;save();prog();if(d.checked)toast('완료! 다음 장으로 넘어가세요')})});prog();
+
+/* 내비 하이라이트 */
+const links=[...$('nav').querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=links.find(a=>a.classList.contains('on'));if(on){const nv=$('nav'),l=on.offsetLeft-nv.offsetLeft;if(l<nv.scrollLeft||l+on.offsetWidth>nv.scrollLeft+nv.clientWidth)nv.scrollLeft=l-16}}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+
+/* 교과 데이터 */
+const SUB=[
+['과학','물질의 구성 - 원소와 원자','중학교 2학년'],
+['수학','정수와 유리수의 덧셈과 뺄셈','중학교 1학년'],
+['국어','비유와 상징','중학교 1학년'],
+['영어','비교급과 최상급','중학교 2학년'],
+['사회','기후와 주민 생활','중학교 1학년'],
+['역사','고조선의 성립과 발전','중학교 2학년'],
+['도덕','인권 존중의 태도','중학교 3학년'],
+['기술·가정','청소년기의 영양과 식생활','중학교 1학년'],
+['정보','알고리즘과 순서도','중학교 2학년'],
+['음악','장단과 국악의 리듬','중학교 1학년'],
+['미술','색의 3요소와 배색','중학교 1학년'],
+['체육','건강 체력의 요소','중학교 2학년']];
+const STY=[
+['골든벨 무대','#14213D 남색 무대, #FFC83D 금색, #FFFFFF 흰 글씨','어두운 무대에 스포트라이트와 금빛 glow, 방송 퀴즈쇼 같은 연출',['#14213D','#FFC83D','#FFFFFF']],
+['클린 에듀','#2448D8 파랑, #F5F7FF 연한 배경, #FFD43B 노랑 강조','밝고 깔끔한 학습 앱, 넓은 여백, 둥근 카드',['#2448D8','#F5F7FF','#FFD43B']],
+['게임 런처 다크','#0E1220 짙은 남색 배경, #7C5CFF 보라, #3DF5C5 민트 강조','어두운 배경에 빛나는 버튼, 게임 대기실 같은 분위기',['#0E1220','#7C5CFF','#3DF5C5']],
+['파스텔 에듀','#FFF4E8 크림 배경, #FF8A65 코랄, #5BB8A6 청록 강조','부드럽고 친근한 그림책 느낌, 두툼한 둥근 버튼',['#FFF4E8','#FF8A65','#5BB8A6']],
+['매거진 에디토리얼','#FFFFFF 흰 배경, #111111 검정, #E63946 빨강 강조','잡지처럼 큰 제목과 대비, 선과 격자가 분명한 레이아웃',['#FFFFFF','#111111','#E63946']],
+['레트로 픽셀','#1D2B53 남색, #FF77A8 핑크, #FFEC27 노랑 강조','8비트 게임 느낌, 픽셀 폰트(Galmuri 또는 DungGeunMo)와 각진 테두리',['#1D2B53','#FF77A8','#FFEC27']]];
+
+/* 성취기준 */
+const ABB={'과학':'과','수학':'수','국어':'국','영어':'영','사회':'사','역사':'역','도덕':'도','기술·가정':'기가','정보':'정','음악':'음','미술':'미','체육':'체'};
+const stdTxt=()=>$('std-text').value.trim();
+$('std-sub').innerHTML=SUB.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+$('std-text').value=store.std||'';if(store.stdSub!=null)$('std-sub').value=store.stdSub;
+const stdUp=()=>{const s=SUB[$('std-sub').value][0],a=ABB[s];$('std-code').textContent=`[9${a}01-01]`;
+ $('std-tip').textContent=`9 = 중학교 1~3학년군, 가운데 두 자리 = 영역, 끝 두 자리 = 순서. 문서에서 "[9${a}"로 검색`;
+ const t=stdTxt();$('std-st').innerHTML=t?'<span class="stdon">연결됨</span> 프롬프트 생성기와 1장 문항 프롬프트에 들어갑니다.':'아직 붙여 넣은 성취기준이 없습니다.';
+ $('stdp').textContent=`아래는 2022 개정 교육과정 중학교 ${s} 성취기준이야.
+
+${t||'(NCIC에서 복사한 성취기준·해설·적용 시 고려 사항 붙여 넣기)'}
+
+1. 이 성취기준에서 학생이 '알아야 할 것(지식·이해)', '할 수 있어야 할 것(과정·기능)', '가치·태도'를 나눠 정리해 줘
+2. 이 성취기준의 범위 밖이라 문항에 넣으면 안 되는 내용은 무엇인지 경계를 알려 줘
+3. 골든벨 문항(기본·응용·심화·골든벨)으로 바꿀 수 있는 평가 요소를 단계별로 3개씩 제안해 줘
+4. 게임·방탈출 미션으로 바꾸기 좋은 활동 아이디어 3개를 제안해 줘
+5. 성취기준 해설과 적용 시 고려 사항에서 수업·평가 때 주의할 점을 3줄로 정리해 줘`;
+ if(typeof gen==='function'){gen();qp(qi)}};
+$('std-text').addEventListener('input',()=>{store.std=$('std-text').value;save();stdUp()});
+$('std-sub').addEventListener('change',()=>{store.stdSub=$('std-sub').value;save();stdUp()});
+$('std-clr').addEventListener('click',()=>{$('std-text').value='';store.std='';save();stdUp()});
+
+/* 생성기 */
+$('b-sub').innerHTML=SUB.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+$('b-sty').innerHTML=STY.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+const TYPE={
+quiz:['도전 골든벨 발표자 화면 웹앱','교실 TV에 띄우는 발표자 화면. 오프닝(조명·금색 종) → 단계별 문제(기본·응용·심화·골든벨, 단계마다 색·배지·제한시간이 다름) → 원형 카운트다운 → 드럼롤 후 정답 공개 → 생존자 수 입력 → 패자부활전 → 힌트·친구 찬스 → 마지막 골든벨 문제와 종이 울리는 엔딩. ← → 스페이스, F 전체 화면으로 진행. 방송 프로그램의 로고·음악은 쓰지 말 것.'],
+rank:['학생 핸드폰 실시간 랭킹 골든벨 웹앱','host.html(교사 TV: 방 코드·QR, 입장한 닉네임 타일, [시작]으로 모두 동시 시작, 정답자 도착 순서, 문제마다 순위표 갱신, 3위→2위→1위 시상대 결과 발표)과 play.html(학생 핸드폰: 방 코드+닉네임 입장, 대기실, 큰 보기 버튼, 내 점수·순위). 빨리 맞힐수록 높은 점수, 시간은 Firebase 서버 시간 기준, 채점은 교사 화면에서 하고 학생 화면에는 정답을 보내지 말 것. Firebase Realtime Database 사용, firebaseConfig 붙여 넣을 자리 표시, 콘솔 규칙 설정부터 알려 줘.'],
+study:['학교 정보·날씨·기록 저장이 있는 학생용 학습 앱','대시보드(오늘 날씨: Open-Meteo, 키 없음, 학교 좌표 고정, 출처 표기 / 오늘 급식·학사일정: 나이스 교육정보 개방 포털 API, 경기도교육청 J10, 키는 Vercel 서버 함수 api/neis.js의 환경변수 NEIS_KEY에 숨기고 없으면 샘플 데이터) → 개념 카드와 확인 퀴즈 → 내 학습 기록(localStorage, 최근 7일 그래프, 연속 학습일). 학생 GPS 요청 금지, 이름 저장 금지.'],
+exam:['서·논술형 시험 앱','teacher.html(문항·배점·글자 수·채점 기준표·모범 답안 입력, 기준표와 모범 답안은 Firebase에 올리지 말고 교사 기기에만, 시험 코드, 제출 현황, 요소별 채점, CSV·JSON 내려받기, 데이터 삭제)과 exam.html(시험 코드+번호 입장, 이름 칸 없음, 글자 수, 10초 자동 저장, 남은 시간, 제출 후 수정 불가). Firebase Realtime Database 사용, firebaseConfig 붙여 넣을 자리 표시.'],
+present:['교사가 학생 화면을 조정하는 실시간 퀴즈 웹앱','teacher.html(방 코드, 다음 문제, 정답 공개, 응답 잠금, 응답 막대그래프)과 student.html(방 코드와 출석번호로 입장, 교사가 넘긴 문제만 보임). Firebase Realtime Database 사용. 내가 firebaseConfig를 붙여 넣을 자리를 표시하고, 콘솔 설정 방법부터 알려 줘.'],
+jump:['횡스크롤 점프 퀴즈 게임','Canvas로 만든 오리지널 캐릭터가 달리다 물음표 블록에 닿으면 문제 등장, 정답 블록을 머리로 치면 통과, 오답이면 하트 감소, 마지막에 깃발 엔딩. 실제 상업 게임의 캐릭터·이름·그래픽은 쓰지 말 것.'],
+race:['레이싱 퀴즈 게임','3개 차선이 3개 보기, 정답 차선으로 이동하면 가속, 3연속 정답 부스터, 오답 감속, 결승선 기록. 실제 상업 게임의 카트·캐릭터·로고는 쓰지 말 것.'],
+escape:['방탈출 게임','방 3개, 방마다 클릭할 수 있는 물건과 단서, 문제의 답이 자물쇠 번호, 힌트 쿠폰 3장, 제한시간, 탈출 엔딩. 문제·정답·단서는 ROOMS 배열로 분리.']};
+var gen=()=>{
+ const s=SUB[$('b-sub').value],st=STY[$('b-sty').value],t=TYPE[$('b-type').value];
+ const x=[['x-timer','문항별 제한시간과 남은 시간 표시'],['x-wrong','오답노트(틀린 문제만 다시 풀기)'],['x-sound','Web Audio API로 만든 짧은 효과음(켜기/끄기 버튼)'],['x-rank','이 기기의 최고 점수를 localStorage에 기록'],['x-touch','태블릿·크롬북 터치 조작과 큰 버튼(최소 48px)'],['x-exp','문항마다 학생 눈높이의 해설']].filter(([id])=>$(id).checked).map(([,v])=>'- '+v).join('\n');
+ $('out').textContent=`[역할] 너는 중학교 수업용 웹앱을 만드는 전문 개발자이자 UI 디자이너야.
+[목표] ${$('b-gr').value} ${s[0]} '${$('b-unit').value.trim()||'(단원명)'}' 단원의 ${t[0]}을 만들어 줘.
+[화면과 규칙] ${t[1]}
+${stdTxt()?`[성취기준] 아래 성취기준의 범위를 벗어나지 않게 만들어 줘.
+${stdTxt()}
+`:''}[문항] 교육과정 범위 안에서 ${$('b-n').value}문항. 정답 근거가 분명하고 보기가 애매하지 않게. 코드 맨 위에 데이터 배열로 분리해 교사가 쉽게 수정할 수 있게 해 줘.
+[추가 기능]
+${x||'- (없음)'}
+[디자인] '${st[0]}' 스타일: ${st[1]}. ${st[2]}. 글꼴 Pretendard(CDN), 간격은 8px 단위, 버튼 hover 시 0.2초 전환 효과.
+[기술 조건] 빌드 도구 없이 Vercel 정적 배포로 바로 동작. ${/present|rank|study|exam/.test($('b-type').value)?'파일별로 나눠서':'index.html 파일 하나에 HTML·CSS·JS를 모두 넣어서'} 전체 코드를 생략 없이 줘. 외부 이미지 파일은 쓰지 말고 필요한 그림은 SVG·Canvas로.
+[마지막] 문항을 바꾸는 방법과 테스트할 때 확인할 점을 짧게 알려 줘.`};
+$('b-sub').addEventListener('change',()=>{const s=SUB[$('b-sub').value];$('b-unit').value=s[1];$('b-gr').value=s[2];gen()});
+$('bf').addEventListener('input',gen);$('bf').addEventListener('change',gen);$('bf').addEventListener('submit',e=>e.preventDefault());
+gen();
+
+/* 1장 교과 탭 */
+const QT=[0,1,2,3,4,5,6,9];
+let qi=0;const qp=i=>{qi=i;const s=SUB[i];$('qlab').textContent=`${s[0]} 골든벨 문항 생성 프롬프트`;
+$('qp').textContent=`[역할] 너는 ${s[2]} ${s[0]} 교사이자 퀴즈쇼 문항 작가야.
+[과제] '${s[1]}' 단원으로 반 전체가 도전하는 '우리반 골든벨' 문항 30개를 만들어 줘.
+[단계 구성]
+- 1~10번 기본: 핵심 용어·개념 확인, 제한시간 20초
+- 11~15번 응용: 개념 적용·간단한 계산·자료 해석, 25초
+- 패자부활 문제 1개: 기본 수준
+- 16~29번 심화: 두 개념 연결, 이유 추론, 오개념 함정, 30초
+- 30번 골든벨: 단원 전체를 꿰뚫는 가장 어려운 문제, 40초
+[조건]
+- ${stdTxt()?'아래 [성취기준]의 범위 안에서':'2022 개정 교육과정 '+s[0]+' 성취기준 범위 안에서'}, 교과서 용어 그대로
+- 화이트보드에 쓰는 단답형 중심(한 단어·숫자·짧은 구). 정답이 하나로 딱 떨어지게
+- 띄어쓰기·동의어·단위 표기 등 정답으로 인정할 답을 accept 배열에 모두 넣기
+- 힌트 찬스용 힌트, 학생 눈높이 해설(2문장 이내)
+[형식] 아래 JSON 배열 형식으로만 출력해 줘. 설명 문장은 넣지 마.
+[
+ {"no":1,"stage":"기본","q":"문제","answer":"정답","accept":["정답","허용 답안"],"hint":"힌트","exp":"해설","time":20},
+ {"no":"부활","stage":"패자부활","q":"문제","answer":"정답","accept":["정답"],"hint":"힌트","exp":"해설","time":20}
+]
+마지막에 단계별 문항 수와 각 문항의 성취기준 연결을 표로 따로 정리해 줘.${stdTxt()?'\n\n[성취기준]\n'+stdTxt():''}`};
+$('qtabs').innerHTML=QT.map((i,k)=>`<button type="button" role="tab" aria-selected="${k===0}" data-i="${i}">${SUB[i][0]}</button>`).join('');
+$('qtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('qtabs').children].forEach(x=>x.setAttribute('aria-selected',x===b));qp(+b.dataset.i)});
+qp(0);stdUp();
+
+/* 2장 시뮬레이션 */
+const SQ=[['원자의 중심에 있는 (+)전하를 띠는 입자는?',['전자','원자핵','분자','이온'],1],['원소 기호 Na가 나타내는 원소는?',['질소','네온','나트륨','니켈'],2],['물(H₂O) 분자 1개를 이루는 원자의 개수는?',['1개','2개','3개','4개'],2]];
+let S={q:0,rev:false,lock:false,votes:[[0,0,0,0],[0,0,0,0],[0,0,0,0]],me:[null,null,null]};
+const sim=()=>{const q=SQ[S.q],v=S.votes[S.q],tot=v.reduce((a,b)=>a+b,0);
+ $('t-q').textContent=$('s-q').textContent=`문제 ${S.q+1} / ${SQ.length}`;$('t-qt').textContent=$('s-qt').textContent=q[0];
+ const mx=Math.max(1,...v);
+ $('t-bars').innerHTML=q[1].map((o,i)=>`<div class="vb ${S.rev&&i===q[2]?'ans':''}"><span>${'ABCD'[i]}</span><i style="width:${v[i]/mx*100}%"></i><span>${v[i]}명</span></div>`).join('');
+ $('t-cnt').textContent=`응답 ${tot}명 / 접속 25명`+(S.rev?` · 정답률 ${tot?Math.round(v[q[2]]/tot*100):0}%`:'');
+ $('t-rev').textContent=S.rev?'정답 숨기기':'정답 공개';$('t-lock').textContent=S.lock?'잠금 해제':'응답 잠금';
+ const me=S.me[S.q];
+ $('s-opt').innerHTML=q[1].map((o,i)=>`<button type="button" data-i="${i}" ${S.lock||me!==null?'disabled':''} class="${me===i?'me':''} ${S.rev&&i===q[2]?'ok':''}">${'ABCD'[i]}. ${o}</button>`).join('');
+ $('s-msg').textContent=S.rev?(me===null?'정답이 공개되었습니다.':me===q[2]?'정답입니다!':'아쉬워요. 초록색 보기가 정답입니다.'):S.lock?'선생님이 응답을 잠갔습니다.':me!==null?'제출 완료. 선생님이 정답을 공개할 때까지 기다리세요.':'답을 골라 제출하세요. 다음 문제는 선생님이 넘깁니다.'};
+$('s-opt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i,v=S.votes[S.q];S.me[S.q]=i;v[i]++;
+ for(let k=0;k<24;k++){const r=Math.random();v[r<.55?SQ[S.q][2]:Math.floor(Math.random()*4)]++}sim()});
+$('t-next').addEventListener('click',()=>{if(S.q<SQ.length-1){S.q++;S.rev=false;S.lock=false;sim()}else toast('마지막 문제입니다')});
+$('t-prev').addEventListener('click',()=>{if(S.q>0){S.q--;S.rev=false;S.lock=false;sim()}});
+$('t-rev').addEventListener('click',()=>{S.rev=!S.rev;if(S.rev)S.lock=true;sim()});
+$('t-lock').addEventListener('click',()=>{S.lock=!S.lock;sim()});
+$('t-rst').addEventListener('click',()=>{S.votes[S.q]=[0,0,0,0];S.me[S.q]=null;S.rev=false;S.lock=false;sim()});
+sim();
+
+/* 3장 자물쇠 */
+let L=[0,0,0];
+const lk=()=>{$('dials').innerHTML=L.map((n,i)=>`<div class="dial"><button type="button" data-i="${i}" data-d="1" aria-label="${i+1}번째 숫자 올리기">▲</button><b>${n}</b><button type="button" data-i="${i}" data-d="-1" aria-label="${i+1}번째 숫자 내리기">▼</button></div>`).join('')};
+$('dials').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;L[i]=(L[i]+ +b.dataset.d+10)%10;$('lockbox').classList.remove('open');$('door').textContent='';lk()});
+$('tryl').addEventListener('click',()=>{if(L.join('')==='100'){$('lockbox').classList.add('open');$('door').textContent='철컥! 문이 열렸습니다. 다음 방으로 이동합니다.'}else{$('door').textContent='자물쇠가 움직이지 않습니다. 단서를 다시 읽어 보세요.'}});
+lk();
+$('gtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('gtabs').children].forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.gp').forEach((p,i)=>p.hidden=i!==+b.dataset.g)});
+
+/* 4장 디자인 */
+const BA={b:'기본형: 기본 글꼴, 회색 테두리, 여백과 강조가 없어 무엇이 중요한지 보이지 않습니다. "퀴즈 앱 만들어 줘"만 보냈을 때 자주 나오는 모습입니다.',a:'업체형: 같은 내용에 글꼴(Pretendard), 3색 규칙, 8px 간격, 둥근 카드와 넓은 그림자, 진행 배지, 마우스를 올리면 떠오르는 보기를 더했습니다. 모두 프롬프트 한 단락으로 지시할 수 있습니다.'};
+const setBA=p=>{$('dcard').classList.toggle('pro',p);$('ba').setAttribute('aria-pressed',p);$('bb').setAttribute('aria-pressed',!p);$('bat').textContent=p?BA.a:BA.b};
+$('bb').addEventListener('click',()=>setBA(false));$('ba').addEventListener('click',()=>setBA(true));setBA(true);
+let ps=0;
+const dp=()=>{const s=STY[ps];$('pre').innerHTML=STY.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ps}"><span class="sw">${x[3].map(c=>`<i style="background:${c}"></i>`).join('')}</span>${x[0]}<small>${x[2]}</small></button>`).join('');
+$('dp').textContent=`지금 앱의 기능과 문항은 그대로 두고, 디자인만 실제 에듀테크 업체가 만든 서비스 수준으로 리뉴얼해 줘.
+[스타일] '${s[0]}' - ${s[2]}
+[색상] ${s[1]}. 이 3가지 색 외에는 회색 단계만 사용
+[글꼴] ${ps===5?'제목은 픽셀 폰트, 본문은 Pretendard':'Pretendard(CDN)'}. 제목 28~36px 굵기 800, 본문 16px, 줄 간격 1.6
+[레이아웃] 간격 8px 단위, 카드 모서리 20px, 넓고 부드러운 그림자, 콘텐츠 최대 너비 720px 가운데 정렬
+[컴포넌트] 진행 막대, 점수 배지, 보기 버튼(기본/선택/정답/오답 4가지 상태), 결과 원형 그래프
+[움직임] 버튼 hover 0.2초 떠오름, 문제 전환 시 오른쪽에서 슬라이드, 정답 시 짧은 축하 효과
+[아이콘] 이모지 대신 Lucide 아이콘(CDN)
+[반응형] 360px 휴대폰, 768px 태블릿, 1280px PC에서 모두 깨지지 않게
+바꾼 디자인 규칙을 먼저 표로 보여 주고, 전체 코드를 생략 없이 줘.`};
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ps=+b.dataset.i;dp()});dp();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#bf input,#bf textarea,#bf select,#std-sub').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
